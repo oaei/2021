@@ -8,7 +8,7 @@
 <a style="color: grey; line-height: 5mm;" href="../index.html">
 Ontology Alignment Evaluation Initiative - OAEI-2021 Campaign</a>
 <a href="http://oaei.ontologymatching.org/"><img src="http://oaei.ontologymatching.org/oaeismall.jpg" alt="OAEI" style="border-style: none; float: right; margin-left: 5pt;"></a>
-  <a href="http://www.seals-project.eu/">
+  <a href="https://dwslab.github.io/melt/matcher-packaging/seals">
   <img  width="200px" src="http://oaei.ontologymatching.org/seals-logo.jpg" alt="OAEI" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
   <a href="https://project-hobbit.eu/outcomes/hobbit-platform/">
   <img width="170px" src="../hobbit/hobbit.png" style="clear:right;float:right; margin-left: 5pt; border-style:none;"></a>
@@ -23,17 +23,25 @@ Ontology Alignment Evaluation Initiative - OAEI-2021 Campaign</a>
 The Knowledge Graph Track contains isolated knowledge graphs with instance and schema data. 
 The goal of the task is to match <b>both</b> the instances and the schema. 
 The knowledge graphs were created in the course of the <a href="http://dbkwik.webdatacommons.org/">DBkWik</a> by running the <a href="https://github.com/dbpedia/extraction-framework">DBpedia extraction framework</a> on Wikis from the <a href="https://www.wikia.com/">Fandom</a> Wiki hosting platform. 
-The evaluation process of the Knowledge Graph Track will be supported by SEALS platform.
+The evaluation process of the Knowledge Graph Track will be supported by <a href="http://oaei.ontologymatching.org/2021/melt/index.html">MELT toolkit</a>.
 
 <h2>Data set</h2>
 <a name="datasets">
 <p>The data set is available from this Web page (see below). 
-You can either download them for local analysis and processing, or you can directly use the SEALS platform.
-</br>
-For running the Knowledge Graph test suite, you will have to specify the following input parameters:</p>
+You can either download them for local analysis and processing, or you can directly use the <a href="https://github.com/dwslab/melt">MELT toolkit</a> which contains many OAEI tracks
+and allows for fast and fine-grained evaluation (<a href="https://dwslab.github.io/melt/track-repository">test case coordinates are also online</a>).
+</p>
 <p>
 <div class="testsuite">
-<span class="title">Seals Testsuite</span></li>
+<span class="title">MELT track repository:</span></br>
+<ul>
+	<li>Track kgTrack = TrackRepository.Knowledgegraph.V4;</li>
+</ul>
+
+</div>
+For running the Knowledge Graph test suite in SEALS, you will have to specify the following input parameters:
+<div class="testsuite">
+<span class="title">Testsuite</span></li>
 <ul>
 	<li>Repository: <span class="testsuiteid">http://oaei.webdatacommons.org/tdrs/</span></li>
 	<li>Suite-ID: <span class="testsuiteid">knowledgegraph</span></li>
