@@ -57,12 +57,26 @@ One should follow similar instructions as for a Web-based package. This option s
 See other packaging examples <a href="https://github.com/dwslab/melt/tree/master/examples">here</a>.
 </p>
 
-<p>
-Participants are encouraged to evaluate their wrapped system before submission.
-</p>
+
+<h3>Matching process</h3>
+
+<p>Alignment systems in the OAEI are expected to accept as input two ontologies (or their URL reference) and should provide as output an alignment file in RDF Alignment format (or its URL reference). 
+Options to produce the alignment in the expected OAEI format: </p>
+<ul>
+<li>Use the <i>Alignment</i> class from the MELT framework (see example packages).</li>
+<li>Rely on the <a href="https://moex.gitlabpages.inria.fr/alignapi/">Alignment API</a>.</li>
+<li>Create your own script/class to generate the mappings as done in <a href="https://github.com/ernestojimenezruiz/logmap-matcher/blob/master/src/main/java/uk/ac/ox/krr/logmap2/io/OAEIAlignmentOutput.java">LogMap</a>.
+</ul>
+
+
+  
 
 
 <h2>Evaluation instructions for participants and organisers</h2>
+
+<p>
+Participants are encouraged to evaluate their wrapped system before submission.
+</p>
 
 <p>Evaluation instructions are available <a href="https://dwslab.github.io/melt/matcher-evaluation">here</a>. MELT can evaluate built-in matchers, 
 matchers wrapped as a Web service (<i>MatcherDockerFile</i>), SEALS-based matchers (<i>MatcherSeals</i>), 
