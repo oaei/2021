@@ -60,7 +60,7 @@
         <Class abbreviatedIRI="swo:SwimmingPool"/>
     </EquivalentClasses>
     <EquivalentClasses>
-        <Class abbreviatedIRI="hydrOnt:Despósito"/>
+        <Class abbreviatedIRI="hydrOnt:Depósito"/>
         <Class abbreviatedIRI="swo:WaterStorage"/>
     </EquivalentClasses>
     <EquivalentClasses>
@@ -77,7 +77,7 @@
             </ObjectUnionOf>
         </ObjectIntersectionOf>
     </EquivalentClasses>
-    <EquivalentClasses>
+<!--     <EquivalentClasses>
         <DataSomeValuesFrom>
             <DataProperty abbreviatedIRI="hydrOnt:origen_formación"/>
             <DataOneOf>
@@ -88,7 +88,7 @@
             <ObjectProperty abbreviatedIRI="swo:startsFrom"/>
             <Class abbreviatedIRI="swo:Glacier"/>
         </ObjectSomeValuesFrom>
-    </EquivalentClasses>
+    </EquivalentClasses> -->
     <SubClassOf>
         <Class abbreviatedIRI="hydrOnt:Canal"/>
         <Class abbreviatedIRI="swo:CanalOrDitch"/>
@@ -166,13 +166,13 @@
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
     </SubClassOf>
-    <SubClassOf>
+    <!-- <SubClassOf>
         <Class abbreviatedIRI="hydrOnt:Aguas_Costera"/>
         <ObjectSomeValuesFrom>
             <ObjectProperty abbreviatedIRI="swo:adjacentTo"/>
             <Class abbreviatedIRI="swo:Coastline"/>
         </ObjectSomeValuesFrom>
-    </SubClassOf>
+    </SubClassOf> -->
     <SubClassOf>
         <Class abbreviatedIRI="hydrOnt:Aguas_Marinas"/>
         <ObjectSomeValuesFrom>
@@ -558,7 +558,7 @@
         <Class abbreviatedIRI="hydrOnt:Mar"/>
         <Class abbreviatedIRI="swo:SeaOrOcean"/>
     </SubClassOf>
-    <SubClassOf>
+<!--     <SubClassOf>
         <Class abbreviatedIRI="hydrOnt:Mar_Territorial"/>
         <ObjectIntersectionOf>
             <ObjectSomeValuesFrom>
@@ -570,7 +570,7 @@
                 <Class abbreviatedIRI="swo:SeaOrOcean"/>
             </ObjectSomeValuesFrom>
         </ObjectIntersectionOf>
-    </SubClassOf>
+    </SubClassOf> -->
     <SubClassOf>
         <Class abbreviatedIRI="hydrOnt:Marisma"/>
         <Class abbreviatedIRI="swo:SwampOrMarsh"/>
@@ -833,33 +833,33 @@
         <Class abbreviatedIRI="hydrOnt:Isla_Fluvial"/>
         <Class abbreviatedIRI="swo:Waterbody"/>
     </DisjointClasses>
-    <DisjointClasses>
+    <!-- <DisjointClasses>
         <Class abbreviatedIRI="hydrOnt:Alta_Mar"/>
         <ObjectSomeValuesFrom>
             <ObjectProperty abbreviatedIRI="swo:adjacentTo"/>
             <Class abbreviatedIRI="swo:Coastline"/>
         </ObjectSomeValuesFrom>
-    </DisjointClasses>
-    <DisjointClasses>
+    </DisjointClasses> -->
+    <!-- <DisjointClasses>
         <Class abbreviatedIRI="hydrOnt:Zona_Contigua"/>
         <ObjectSomeValuesFrom>
             <ObjectProperty abbreviatedIRI="swo:adjacentTo"/>
             <Class abbreviatedIRI="swo:Coastline"/>
         </ObjectSomeValuesFrom>
-    </DisjointClasses>
-    <DisjointClasses>
+    </DisjointClasses> -->
+    <!-- <DisjointClasses>
         <Class abbreviatedIRI="hydrOnt:Zona_Económic_Exclusiva"/>
         <ObjectSomeValuesFrom>
             <ObjectProperty abbreviatedIRI="swo:adjacentTo"/>
             <Class abbreviatedIRI="swo:Coastline"/>
         </ObjectSomeValuesFrom>
-    </DisjointClasses>
+    </DisjointClasses> -->
     <SubObjectPropertyOf>
         <ObjectProperty abbreviatedIRI="swo:adjoins"/>
         <ObjectProperty abbreviatedIRI="hydrOnt:está_proxima_a"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
-        <ObjectProperty abbreviatedIRI="hydrOnt:almancena"/>
+        <ObjectProperty abbreviatedIRI="hydrOnt:almacena"/>
         <ObjectInverseOf>
             <ObjectProperty abbreviatedIRI="swo:endsAt"/>
         </ObjectInverseOf>
@@ -877,7 +877,7 @@
         <ObjectProperty abbreviatedIRI="swo:endsAt"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
-        <ObjectProperty abbreviatedIRI="hydrOnt:es_almancenado_en"/>
+        <ObjectProperty abbreviatedIRI="hydrOnt:es_almacenado_en"/>
         <ObjectProperty abbreviatedIRI="swo:endsAt"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>

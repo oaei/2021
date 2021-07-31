@@ -343,7 +343,7 @@
     </DisjointObjectProperties>
 
     <SubObjectPropertyOf>
-        <ObjectProperty IRI="http://www.owl-ontologies.com/Cree_hydro.owl#partOf"/>
+        <ObjectProperty IRI="http://www.owl-ontologies.com/Cree_hydro.owl#PartOf"/>
         <ObjectProperty IRI="http://cegis.usgs.gov/SWO#isContainedBy"/>
     </SubObjectPropertyOf>
 

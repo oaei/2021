@@ -113,7 +113,7 @@
         <ObjectProperty IRI="http://cegis.usgs.gov/SWO#contains"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>
-        <ObjectProperty IRI="http://spatial.maine.edu/semgaz/HydroOntology#hasHydrographicPart"/>
+        <ObjectProperty IRI="http://spatial.maine.edu/semgaz/HydroOntology#hasHydrologicPart"/>
         <ObjectProperty IRI="http://cegis.usgs.gov/SWO#contains"/>
     </SubObjectPropertyOf>
     <SubObjectPropertyOf>

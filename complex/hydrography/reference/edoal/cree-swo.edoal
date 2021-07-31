@@ -195,7 +195,7 @@
 						<edoal:and rdf:parseType="Collection">
                             <edoal:AttributeDomainRestriction>
 								<edoal:onAttribute>
-									<edoal:Relation rdf:about="&swo;isContainedby" />
+									<edoal:Relation rdf:about="&swo;isContainedBy" />
 								</edoal:onAttribute>
                                 <edoal:exists>
                                     <edoal:Class rdf:about="&swo;StreamOrRiver"/>
@@ -497,7 +497,7 @@
 				<entity2>
 					<edoal:Class>
 						<edoal:and rdf:parseType="Collection">
-							<edoal:Class rdf:about="LakeOrPond" />
+							<edoal:Class rdf:about="&swo;LakeOrPond" />
                             <edoal:AttributeDomainRestriction>
 								<edoal:onAttribute>
 									<edoal:Relation rdf:about="&swo;isContainedBy" />
@@ -522,7 +522,7 @@
 				<entity2>
 					<edoal:Class>
 						<edoal:and rdf:parseType="Collection">
-							<edoal:Class rdf:about="LakeOrPond" />
+							<edoal:Class rdf:about="&swo;LakeOrPond" />
 							<edoal:Class>
 								<edoal:not>
                                     <edoal:AttributeDomainRestriction>
@@ -564,7 +564,7 @@
 				<entity2>
 					<edoal:Class>
 						<edoal:and rdf:parseType="Collection">
-							<edoal:Class rdf:about="Channel" />
+							<edoal:Class rdf:about="&swo;Channel" />
                             <edoal:AttributeDomainRestriction>
 								<edoal:onAttribute>
 									<edoal:Relation rdf:about="&swo;startsFrom" />
@@ -650,7 +650,7 @@
 				<entity2>
 					<edoal:Class>
 						<edoal:and rdf:parseType="Collection">
-							<edoal:Class rdf:about="Channel" />
+							<edoal:Class rdf:about="&swo;Channel" />
                             <edoal:AttributeDomainRestriction>
 								<edoal:onAttribute>
 									<edoal:Relation rdf:about="&swo;contains" />
@@ -716,7 +716,7 @@
 				<entity2>
 					<edoal:Class>
 						<edoal:and rdf:parseType="Collection">
-							<edoal:Class rdf:about="BayOrInlet" />
+							<edoal:Class rdf:about="&swo;BayOrInlet" />
                             <edoal:AttributeDomainRestriction>
 								<edoal:onAttribute>
 									<edoal:Relation rdf:about="&swo;adjoins" />
@@ -814,13 +814,13 @@
 		<map>
 			<Cell>
 				<entity1>
-		        	<edoal:Relation rdf:about="&cree;isConstructedFrom" />
+		        	<edoal:Relation rdf:about="&cree;hasMaterial" />
 				</entity1>
 				<entity2>
-					<edoal:Relation rdf:about="&swo;hasMaterial" />
+					<edoal:Relation rdf:about="&swo;isConstructedFrom" />
 				</entity2>
 				<measure rdf:datatype="&xsd;float">1.</measure>
-	       		<relation>SubsumedBy</relation>
+	       		<relation>Subsumes</relation>
 			</Cell>
 		</map>
 
@@ -892,7 +892,7 @@
 		<map>
 			<Cell>
 				<entity1>
-		        	<edoal:Relation rdf:about="&cree;partOf" />
+		        	<edoal:Relation rdf:about="&cree;PartOf" />
 				</entity1>
 				<entity2>
 					<edoal:Relation rdf:about="&swo;isContainedBy" />

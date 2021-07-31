@@ -178,7 +178,7 @@
 		<map>
 			<Cell>
 				<entity1>
-		        	<edoal:Class rdf:about="&hydrOnt;Despósito" />
+		        	<edoal:Class rdf:about="&hydrOnt;Depósito" />
 				</entity1>
 				<entity2>
 					<edoal:Class rdf:about="&swo;WaterStorage" />
@@ -224,7 +224,7 @@
 			</Cell>
 		</map>
 
-		<map>
+<!-- 		<map>
 			<Cell>
 				<entity1>
 					<edoal:AttributeValueRestriction>
@@ -248,7 +248,7 @@
 				<measure rdf:datatype="&xsd;float">1.</measure>
 		   		<relation>Equivalence</relation>
 			</Cell>
-		</map>
+		</map> -->
 
 		<map>
 			<Cell>
@@ -478,7 +478,7 @@
 		   	</Cell>
 		</map>
 
-		<map>
+<!-- 		<map>
 			<Cell>
 				<entity1>
 					<edoal:Class rdf:about="&hydrOnt;Aguas_Costera" />
@@ -496,7 +496,7 @@
 				<measure rdf:datatype="&xsd;float">1.</measure>
 		   		<relation>SubsumedBy</relation>
 		   	</Cell>
-		</map>
+		</map> -->
 
 		<map>
 			<Cell>
@@ -2244,7 +2244,7 @@
 		<map>
 			<Cell>
 				<entity1>
-					<edoal:Relation rdf:about="&hydrOnt;almancena" />
+					<edoal:Relation rdf:about="&hydrOnt;almacena" />
 				</entity1>
 				<entity2>
 					<edoal:Relation>
@@ -2300,7 +2300,7 @@
 		<map>
 			<Cell>
 				<entity1>
-					<edoal:Relation rdf:about="&hydrOnt;es_almancenado_en" />
+					<edoal:Relation rdf:about="&hydrOnt;es_almacenado_en" />
 				</entity1>
 				<entity2>
 					<edoal:Relation rdf:about="&swo;endsAt" /> 
