@@ -81,7 +81,7 @@ Tools have been evaluated based on</p>
 <p>
 We have three variants of crisp reference alignments (the confidence values for all matches are 1.0). They contain 21 alignments (test cases), which corresponds to the complete alignment space between 7 ontologies from the OntoFarm data set. This is a subset of all ontologies within this track (16) [4], see <a href="http://owl.vse.cz/ontofarm/"> OntoFarm data set web page</a></p>
 <p>
-For now and the crisp evaluation, we only publish the results based on the main (blind) reference alignment (rar2-M3). This will also be used within the synthesis paper.
+<b>For now and the crisp evaluation, we only publish the results based on the main (blind) reference alignment (rar2-M3). This will also be used within the synthesis paper.</b>
 </p>
 <h4><a name="rar2-M3">rar2-M3</a></h4>
 <img src="eval_data/rar2-M3.png" alt="rar2-M3">
@@ -277,7 +277,8 @@ predominantly driven by increased recall, which is a result of the presence of f
 <p>
 The performance of the matchers with confidence values always 1.0 is very similar regardless of whether a discrete or continuous evaluation methodology is
 used, because many of the matches they find are the ones that the experts had high agreement about, while the ones they missed were the more controversial
-matches. AML produces a fairly wide range of confidence values and has the highest F-measure under both the continuous and discrete evaluation methodologies, indicating that this system's confidence evaluation does a good job of reflecting cohesion among experts on this task. Of the remaining systems, 6
+matches. AML produces a fairly wide range of confidence values and has the highest F-measure under both the continuous and discrete evaluation methodologies, indicating that this system's confidence evaluation does a good job of refl
+ecting cohesion among experts on this task. Of the remaining systems, 6
 (ALOD2Vec, AML, FineTOM, Gmap, LogMap, OTMapOnto) have relatively small drops in F-measure when moving from discrete to continuous evaluation.
 Lily's performance drops drastically under the discrete and continuous evaluation methodologies comparing to the sharp one. This is because the matcher
 assigns low confidence values to some matches in which the labels are equivalent strings, which many crowdsourcers agreed with unless there was a compelling
