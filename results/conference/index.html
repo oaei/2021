@@ -18,7 +18,7 @@
 <script src="eval_data/prompt.js"></script></head><body>
 
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2019/">Ontology
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2021/">Ontology
   Alignment Evaluation Initiative - OAEI-2021
   Campaign</a><a href="http://oaei.ontologymatching.org/"><img src="eval_data/oaeismall.jpg" alt="OAEI" style="border-style: none; float: right; margin-left: 5pt;"></a>
   <img src="eval_data/seals-logo.jpg" alt="OAEI" style="clear:right;float:right; margin-left: 5pt; border-style:none;" width="200px">
@@ -39,9 +39,8 @@ Preliminary results
 </li><li><a href="#crisp-ra">Evaluation Based on Crisp Reference Alignments</a>
 <ul>
 <li><a href="#setting">Evaluation Setting and Tables Description</a>
-</li><li><a href="#ref-comparison">Comparison of OAEI 2020 to 2021 (TBD)</a>
-</li><li><a href="#visualization">Results Visualization on Precision/Recall Triangular Graph for rar2-M3 (TBD)</a>
-</li><li><a href="#discussion">Discussion for Evaluation Based on Crisp Reference Alignments (TBD)</a>
+</li><li><a href="#ref-comparison">Comparison of OAEI 2020 to 2021</a>
+</li><li><a href="#discussion">Discussion for Evaluation Based on Crisp Reference Alignments</a>
 </li></ul>
 </li><li><a href="#uncertain-ra">Evaluation Based on the Uncertain Version of the Reference Alignment</a>
 <ul>
@@ -81,7 +80,7 @@ Tools have been evaluated based on</p>
 <p>
 We have three variants of crisp reference alignments (the confidence values for all matches are 1.0). They contain 21 alignments (test cases), which corresponds to the complete alignment space between 7 ontologies from the OntoFarm data set. This is a subset of all ontologies within this track (16) [4], see <a href="http://owl.vse.cz/ontofarm/"> OntoFarm data set web page</a></p>
 <p>
-<b>For now and the crisp evaluation, we only publish the results based on the main (blind) reference alignment (rar2-M3). This will also be used within the synthesis paper.</b>
+<b>Here, we only publish the results based on the main (blind) reference alignment (rar2-M3). This will also be used within the synthesis paper.</b>
 </p>
 <h4><a name="rar2-M3">rar2-M3</a></h4>
 <img src="eval_data/rar2-M3.png" alt="rar2-M3">
@@ -121,6 +120,24 @@ In order to provide some context for understanding matchers performance, we incl
 (string editing distance matcher) was adopted from benchmark track (wrt. performance it is very similar to the previously used baseline2).
 </p>
 
+<h4><a name="discussion">Discussion for Evaluation Based on Crisp Reference Alignments</a></h4>
+<p>
+With regard to two baselines we can group tools according to matcher's position (above best edna baseline, above StringEquiv baseline, below StringEquiv baseline). Regarding tools position, there are slight differences between ra1-M3 and ra2-M3, and only two changes in rar2-M3 compared to ra2-M3. The first four positions remain unchanged. Comparing ra1-M3 and ra2-M3, 1) from shared 5th-7th position, Wiktionary improved to 5th position and FineTOM to 6th position, 2) LogMapLt decreased from shared 8th to 9th position below ALOD2Vec, and 3) AMD decreased from 10th to shared 10th position. Comparing ra2-M3 and rar2-M3, 1) LogMapLt improved from 9th position back to shared 8th position, and 2) AMD decreased from shared 10th position to 11th position. However, all of these systems performed very closely or equaly compared to each other, and remained in the same group regarding the baselines. In ra1-M3, ra2-M3 and rar2-M3, there are nine matchers above edna baseline (ALOD2Vec, AML, ATMatcher, FineTOM, GMap, LogMap, LogMapLt, TOM, Wiktionary), two matchers above StringEquiv baseline (AMD, LSMatch), and three matchers below StringEquiv baseline (KGMatcher, Lily, OTMapOnto). Since rar2 is not only consistency violation free (as ra2) but also conservativity violation free, we consider the rar2 as main reference alignment for this year. It will also be used within the synthesis paper. 
+</p>
+<p>
+Based on the evaluation variants M1 and M2, five matchers (AMD, ATMatcher, KGMatcher, Lily, LSMatch) do not match properties at all.
+Naturally, this has a negative effect on overall tools performance within the M3 evaluation variant.
+</p>
+<p>For the crisp reference alignment evaluation you can see <a href="eval.html" target="_new">more details</a> - for each reference alignment we provide three evaluation variants</p>
+
+<h4><a name="ref-comparison">Comparison of OAEI 2021 and 2020</a></h4>
+<p>Table below summarizes performance results of tools that participated in the last 2 years of OAEI Conference track with regard to reference alignment rar2.</p>
+<img src="eval_data/comparison1-rar2-M3.png" alt="Perfomance results summary OAEI 2021 and 2020">
+<p>
+Based on this evaluation, we can see that four of the matching tools did not change the results, one very slightly improved (Wiktionary) and one very slightly decreased (LogMapLt).
+</p>
+
+<img src="eval_data/comparison2-rar2-M3.png" alt="Difference between 2021 and 2020 results">
 <!--
 <p>
 In the tables below, there are results of all 10 tools with regard to all combinations of evaluation variants with crisp reference alignments. There are precision, recall, F1-measure, F2-measure and F0.5-measure computed for the threshold that provides the highest average F1-measure computed for each matcher. F1-measure is the harmonic mean of precision and recall. F2-measure (for beta=2) weights recall higher than precision and F0.5-measure (for beta=0.5) weights precision higher than recall.
@@ -189,13 +206,6 @@ All tools are visualized in terms of their performance regarding an average F1-m
 </p>
 <img src="eval_data/triangular_rar2_M3.png" alt="precision/recall triangular graph for conference and F1-measure based on rar2-M3">
 -->
-<h4><a name="discussion">Discussion for Evaluation Based on Crisp Reference Alignments</a></h4>
-<p>
-TBD
-<!--
-With regard to two baselines we can group tools according to matcher's position (above best edna baseline, above StringEquiv baseline, below StringEquiv baseline). Regarding tools position, there are slight differences between ra1-M3, rar2-M3 and ra2-M3. These differences concern 1) VeeAlign which moved from the 2nd position in ra1-M3 and ra2-M3 to the 1st position ahead of AML in rar-M3, and 2) ALIN, ALOD2Vec and LogMapLt and their 5th, 6th or 7th position. However, all of these systems (within 1 and 2) performed very closely or equaly compared to each other, and remaind "above best edna baseline" the whole time. In ra1-M3, ra2-M3 and rar2-M3, there are eight matchers above edna baseline (ALIN, AML, ALOD2Vec, ATBox, LogMap, LogMapLt, VeeAlign and Wiktionary) and two matchers below StringEquiv baseline (DESKMatcher, Lily). Since rar2 is not only consistency violation free (as ra2) but also conservativity violation free, we consider the rar2 as main reference alignment for this year. It will also be used within the synthesis paper. 
--->
-</p>
 <!--
 <p>
 Based on the evaluation variants M1 and M2, two matchers (ALIN and Lily) do not match properties at all.
