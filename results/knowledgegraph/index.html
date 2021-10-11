@@ -1,0 +1,883 @@
+
+<html>
+<head>
+<title>Ontology Alignment Evaluation Initiative::KG track | evaluation</title>
+<link rel="stylesheet" type="text/css" href="http://oaei.ontologymatching.org/2021/style.css" />
+</head>
+
+<body>
+
+
+<div class="header">
+    <a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2021/">Ontology Alignment Evaluation Initiative - OAEI-2021 Campaign</a>
+    <a href="http://oaei.ontologymatching.org/"><img src="http://oaei.ontologymatching.org/oaeismall.jpg" alt="OAEI" style="border-style: none; float: right; margin-left: 5pt;"></a>
+    <a href="http://www.seals-project.eu/"><img  width="200px" src="http://oaei.ontologymatching.org/seals-logo.jpg" alt="OAEI" style="clear:right;float:right; margin-left: 5pt; border-style:none;"/></a>
+    <a href="http://dbkwik.webdatacommons.org"><img width="170px" src="http://dbkwik.webdatacommons.org/kwik_statics/images/icon.png" style="clear:right;float:right; margin-left: 5pt; border-style:none;margin-top: 15pt;"></a>
+</div>
+
+<h1>Results for OAEI 2021 - Knowledge Graph Track</h1>
+
+<h2>Matching systems</h2>
+
+As a pre-test, we executed all systems submitted to OAEI (even if they are not registered for the track) on a very small matching example (<a href="http://oaei.ontologymatching.org/2019/results/knowledgegraph/small_test.zip">dataset</a>) 
+with a similar structure and shape like the real knowledge graphs (in fact, they are a small subset of them).
+
+It showed that not all matching systems are able to complete this small task due to exceptions or other failures.
+The following matching systems produced an exception:
+<ul>
+    <li>ALIN (Nullpointer - similar to last year)</li>
+    <li>GMap (NoSuchMethodError probably due to a wrong OWLAPI version)</li>
+    <li>Lily (Invalid version number - similar to last year)</li>
+</ul>
+
+For AMD we adjusted the requirements.txt file to also include lxml which is necessary to execute the matcher.
+
+Thus, we executed the following systems:
+<ul>
+    <li>ALOD2Vec</li>
+    <li>AMD</li>
+    <li>AML</li>
+    <li>ATMatcher</li>
+    <li>BaselineAltLabel</li>
+    <li>BaselineLabel</li>
+    <li>KGMatcher</li>
+    <li>LSMatch</li>
+    <li>OTMapOnto</li>
+    <li>Fine-TOM</li>
+    <li>TOM</li>
+    <li>Wiktionary</li>
+</ul>
+
+The <a href="http://oaei.ontologymatching.org/2021/results/knowledgegraph/kgBaselineMatchers.zip">source code for the baseline matchers</a> is available.
+The <i>baselineLabel</i> matcher matches all resources which share the same <i>rdfs:label</i>. (in case multiple resources share the same label, all of them are matched).
+<i>BaselineAltLabel</i> is additionally using <i>skos:altLabel</i>. Again, in cases where multiple resources share a common label, all those resources are matched in a cross product manner.
+
+<h2>Experimental setting</h2>
+
+The evaluation is executed on a virtual machine(VM) with 32GB of RAM and 16 vCPUs (2.4 GHz).
+The operating system is debian 9 with <a href="https://packages.debian.org/stretch/openjdk-8-jre">openjdk version "1.8.0_265"</a>.
+</br></br>
+We used the <a href="https://github.com/dwslab/melt">MELT toolkit</a> for the evaluation
+which internally uses the SEALS client (version 7.0.5) to execute matcher packaged with SEALS.
+Matching systems which use the web packaging, are executed with the <a href="https://github.com/dwslab/melt/blob/master/matching-base/src/main/java/de/uni_mannheim/informatik/dws/melt/matching_base/external/http/MatcherHTTPCall.java">MatcherHTTPCall</a> class.
+
+
+The reported times includes the environment preparation of SEALS as well as the file upload to the docker container (the start of the container is not timed).
+The alignments were evaluated based on Precision, Recall and F-Measure for classes, properties and instances (each in isolation).
+Our partial gold standard consist of 1:1 mappings extracted from links contained in wiki pages (cross wiki links).
+The schema was matched by ontology experts.
+We assume that in each knowledge graph, only one representation of one concept exists.
+This means if we have the mapping <i><A, B, %, 1.0></i> in our gold standard we can count the mapping <i><A, B', %, 1.0></i> as a false positive 
+(the assumption here is that in the seconds knowledge graph no similar concept to B exists).
+The value of false negatives is only increased if we have a 1:1 mapping and it is not found by a matcher.
+The <a href="https://github.com/dwslab/melt/tree/master/examples/kgEvalCli">source code for generating the evaluation</a> results is also available.
+
+<p>
+We imposed a maximum execution time of 24h per task, however, that time limit was never exceeded.
+
+<h2>Generated dashboard / CSV file</h2>
+We also generated an online dashboard with the help of the <a href="https://github.com/dwslab/melt">MELT framework</a>.
+Have a look at the <a href="knowledge_graph_dashboard.html">knowledge graph results here</a> (it may take some seconds to load due to 200 000 correspondences).
+</br>
+Moreover, we also generated a <a href="alignmentCube.zip">CSV file</a> which allows to analyze each matcher on a correspondence level.
+This should help matcher developers to increase the matcher performance.
+
+<h2>Alignment results</h2>
+The <a href="oaei2021-knowledgegraph-alignments.zip">generated alignment files are also available</a>.
+
+
+<h2>Results overview</h2>
+
+
+<table border="2" frame="sides" rules="groups" align="center">
+<colgroup align="center"/>
+<colgroup align="center"/>
+<colgroup align="center"/>
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<thead valign="top">
+    <tr>
+      <th></th>
+      <th></th>
+      <th></th>
+      <th colspan="4">class</th>
+      <th colspan="4">property</th>
+      <th colspan="4">instance</th>
+      <th colspan="4">overall</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="header">
+        <th>System</td><th>Time</td><th>#testcases</td>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+    </tr>
+    <tr class="odd">
+        <td>ALOD2Vec</td><td align="right">00:21:52</td><td>5</td>
+<td>20.0</td><td>1.00 (1.00)</td><td>0.80 (0.80)</td><td>0.67 (0.67)</td>
+<td>76.8</td><td>0.94 (0.94)</td><td>0.95 (0.95)</td><td>0.97 (0.97)</td>
+<td>4893.4</td><td>0.91 (0.91)</td><td>0.87 (0.87)</td><td>0.83 (0.83)</td>
+<td>4990.2</td><td>0.91 (0.91)</td><td>0.87 (0.87)</td><td>0.83 (0.83)</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td><td align="right">00:37:47</td><td>2</td>
+<td>23.0</td><td>0.40 (1.00)</td><td>0.25 (0.62)</td><td>0.18 (0.45)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>23.0</td><td>0.40 (1.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td><td align="right">00:50:26</td><td>5</td>
+<td>23.6</td><td>0.98 (0.98)</td><td>0.89 (0.89)</td><td>0.81 (0.81)</td>
+<td>48.4</td><td>0.92 (0.92)</td><td>0.70 (0.70)</td><td>0.57 (0.57)</td>
+<td>6802.8</td><td>0.90 (0.90)</td><td>0.85 (0.85)</td><td>0.80 (0.80)</td>
+<td>6874.8</td><td>0.90 (0.90)</td><td>0.85 (0.85)</td><td>0.80 (0.80)</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td><td align="right">00:19:34</td><td>5</td>
+<td>25.6</td><td>0.97 (0.97)</td><td>0.87 (0.87)</td><td>0.79 (0.79)</td>
+<td>78.8</td><td>0.97 (0.97)</td><td>0.96 (0.96)</td><td>0.95 (0.95)</td>
+<td>4859.0</td><td>0.89 (0.89)</td><td>0.85 (0.85)</td><td>0.80 (0.80)</td>
+<td>4963.4</td><td>0.89 (0.89)</td><td>0.85 (0.85)</td><td>0.81 (0.81)</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td><td align="right">00:11:37</td><td>5</td>
+<td>16.4</td><td>1.00 (1.00)</td><td>0.74 (0.74)</td><td>0.59 (0.59)</td>
+<td>47.8</td><td>0.99 (0.99)</td><td>0.79 (0.79)</td><td>0.66 (0.66)</td>
+<td>4674.8</td><td>0.89 (0.89)</td><td>0.84 (0.84)</td><td>0.80 (0.80)</td>
+<td>4739.0</td><td>0.89 (0.89)</td><td>0.84 (0.84)</td><td>0.80 (0.80)</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td><td align="right">00:11:27</td><td>5</td>
+<td>16.4</td><td>1.00 (1.00)</td><td>0.74 (0.74)</td><td>0.59 (0.59)</td>
+<td>47.8</td><td>0.99 (0.99)</td><td>0.79 (0.79)</td><td>0.66 (0.66)</td>
+<td>3641.8</td><td>0.95 (0.95)</td><td>0.81 (0.81)</td><td>0.71 (0.71)</td>
+<td>3706.0</td><td>0.95 (0.95)</td><td>0.81 (0.81)</td><td>0.71 (0.71)</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td><td align="right">14:55:09</td><td>5</td>
+<td>19.2</td><td>1.00 (1.00)</td><td>0.80 (0.80)</td><td>0.66 (0.66)</td>
+<td>29.0</td><td>0.40 (0.40)</td><td>0.39 (0.39)</td><td>0.38 (0.38)</td>
+<td>4116.0</td><td>0.92 (0.92)</td><td>0.83 (0.83)</td><td>0.76 (0.76)</td>
+<td>4164.2</td><td>0.92 (0.92)</td><td>0.83 (0.83)</td><td>0.75 (0.75)</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td><td align="right">04:55:32</td><td>5</td>
+<td>23.2</td><td>1.00 (1.00)</td><td>0.79 (0.79)</td><td>0.66 (0.66)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>3789.6</td><td>0.94 (0.94)</td><td>0.82 (0.82)</td><td>0.74 (0.74)</td>
+<td>3812.8</td><td>0.94 (0.94)</td><td>0.82 (0.82)</td><td>0.72 (0.72)</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td><td align="right">02:02:55</td><td>5</td>
+<td>18.4</td><td>1.00 (1.00)</td><td>0.78 (0.78)</td><td>0.64 (0.64)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>18.4</td><td>1.00 (1.00)</td><td>0.01 (0.01)</td><td>0.00 (0.00)</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td><td align="right">00:48:25</td><td>4</td>
+<td>122.5</td><td>0.59 (0.73)</td><td>0.61 (0.77)</td><td>0.64 (0.80)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>122.5</td><td>0.59 (0.73)</td><td>0.01 (0.01)</td><td>0.00 (0.01)</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td><td align="right">23:30:25</td><td>5</td>
+<td>19.4</td><td>1.00 (1.00)</td><td>0.83 (0.83)</td><td>0.71 (0.71)</td>
+<td>0.0</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td><td>0.00 (0.00)</td>
+<td>311.4</td><td>0.91 (0.91)</td><td>0.12 (0.12)</td><td>0.06 (0.06)</td>
+<td>330.8</td><td>0.92 (0.92)</td><td>0.12 (0.12)</td><td>0.06 (0.06)</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td><td align="right">00:43:18</td><td>5</td>
+<td>22.0</td><td>1.00 (1.00)</td><td>0.80 (0.80)</td><td>0.67 (0.67)</td>
+<td>79.8</td><td>0.94 (0.94)</td><td>0.95 (0.95)</td><td>0.97 (0.97)</td>
+<td>4894.4</td><td>0.91 (0.91)</td><td>0.87 (0.87)</td><td>0.83 (0.83)</td>
+<td>4996.2</td><td>0.91 (0.91)</td><td>0.87 (0.87)</td><td>0.83 (0.83)</td>
+    </tr>
+</tbody>
+<caption>
+Aggregated results per matcher, divided into class, property, instance, and overall alignments. 
+Time is displayed as HH:MM:SS. Column <i>#testcases</i> indicates the number of testcases where the tool is able to generate (non empty) alignments.
+Column <i>size</i> indicates the averaged number of system correspondences.
+Two kinds of results are reported: (1) those not distinguishing empty and erroneous (or not generated) alignments,
+and (2) those considering only non empty alignments (value between parenthesis).
+</caption>
+</table>
+
+AMD and OTMapOnto could not return results for all test cases. Furthermore AMD, LSMatch, and OTMapOnto only return class correspondences.
+KGMatcher and TOM do not return property alignments. This is propbably due to the fact that they don't care about rdf:property.
+The longest runtime was used by TOM with 23 hours and nearly 31 minutes for all 5 test cases.
+
+
+<h2>Test case specific results</h2>
+
+
+<h3>Overall results</h3>
+This result table shows the overall performance (without dividing into class, property or instance) of the matchers.
+
+<table border="2" frame="sides" rules="groups" align="center">
+<colgroup align="center"/>
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<thead valign="top">
+    <tr>
+        <th></th>
+        <th colspan="4">marvelcinematicuniverse-marvel</th>
+        <th colspan="4">memoryalpha-memorybeta</th>
+        <th colspan="4">memoryalpha-stexpanded</th>
+        <th colspan="4">starwars-swg</th>
+        <th colspan="4">starwars-swtor</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="header">
+        <th></th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+    </tr>
+    <tr class="odd">
+        <td>ALOD2Vec</td>
+        <td>3093</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13455</td><td>0.92</td><td>0.91</td><td>0.90</td>
+        <td>3402</td><td>0.92</td><td>0.92</td><td>0.93</td>
+        <td>2185</td><td>0.92</td><td>0.83</td><td>0.75</td>
+        <td>2816</td><td>0.93</td><td>0.92</td><td>0.92</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>21</td><td>1.00</td><td>0.00</td><td>0.00</td>
+        <td>25</td><td>1.00</td><td>0.01</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td>
+        <td>4687</td><td>0.85</td><td>0.68</td><td>0.56</td>
+        <td>18439</td><td>0.91</td><td>0.89</td><td>0.87</td>
+        <td>3795</td><td>0.93</td><td>0.93</td><td>0.92</td>
+        <td>3515</td><td>0.90</td><td>0.81</td><td>0.74</td>
+        <td>3938</td><td>0.93</td><td>0.91</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td>
+        <td>3516</td><td>0.67</td><td>0.59</td><td>0.53</td>
+        <td>13006</td><td>0.96</td><td>0.93</td><td>0.91</td>
+        <td>3281</td><td>0.96</td><td>0.94</td><td>0.92</td>
+        <td>2243</td><td>0.93</td><td>0.84</td><td>0.76</td>
+        <td>2771</td><td>0.95</td><td>0.93</td><td>0.91</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td>
+        <td>2574</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13514</td><td>0.88</td><td>0.89</td><td>0.89</td>
+        <td>3230</td><td>0.88</td><td>0.90</td><td>0.92</td>
+        <td>1712</td><td>0.92</td><td>0.74</td><td>0.63</td>
+        <td>2665</td><td>0.92</td><td>0.91</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td>
+        <td>1879</td><td>0.90</td><td>0.69</td><td>0.56</td>
+        <td>10552</td><td>0.95</td><td>0.85</td><td>0.77</td>
+        <td>2582</td><td>0.98</td><td>0.90</td><td>0.83</td>
+        <td>1245</td><td>0.96</td><td>0.68</td><td>0.53</td>
+        <td>2272</td><td>0.95</td><td>0.89</td><td>0.84</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td>
+        <td>2054</td><td>0.86</td><td>0.68</td><td>0.56</td>
+        <td>11315</td><td>0.93</td><td>0.84</td><td>0.78</td>
+        <td>2696</td><td>0.95</td><td>0.88</td><td>0.81</td>
+        <td>2018</td><td>0.93</td><td>0.81</td><td>0.72</td>
+        <td>2738</td><td>0.93</td><td>0.91</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td>
+        <td>1909</td><td>0.89</td><td>0.69</td><td>0.56</td>
+        <td>10764</td><td>0.94</td><td>0.85</td><td>0.77</td>
+        <td>2577</td><td>0.98</td><td>0.89</td><td>0.82</td>
+        <td>1493</td><td>0.94</td><td>0.75</td><td>0.62</td>
+        <td>2321</td><td>0.94</td><td>0.88</td><td>0.83</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td>
+        <td>8</td><td>1.00</td><td>0.00</td><td>0.00</td>
+        <td>21</td><td>1.00</td><td>0.00</td><td>0.00</td>
+        <td>24</td><td>1.00</td><td>0.01</td><td>0.00</td>
+        <td>11</td><td>1.00</td><td>0.01</td><td>0.00</td>
+        <td>28</td><td>1.00</td><td>0.02</td><td>0.01</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>149</td><td>0.50</td><td>0.00</td><td>0.00</td>
+        <td>171</td><td>0.67</td><td>0.01</td><td>0.01</td>
+        <td>66</td><td>1.00</td><td>0.01</td><td>0.00</td>
+        <td>104</td><td>0.76</td><td>0.02</td><td>0.01</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td>
+        <td>119</td><td>0.93</td><td>0.08</td><td>0.04</td>
+        <td>1001</td><td>0.96</td><td>0.15</td><td>0.08</td>
+        <td>248</td><td>0.87</td><td>0.16</td><td>0.09</td>
+        <td>36</td><td>0.90</td><td>0.03</td><td>0.02</td>
+        <td>250</td><td>0.94</td><td>0.18</td><td>0.10</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td>
+        <td>3095</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13465</td><td>0.92</td><td>0.91</td><td>0.90</td>
+        <td>3408</td><td>0.92</td><td>0.92</td><td>0.93</td>
+        <td>2191</td><td>0.92</td><td>0.83</td><td>0.75</td>
+        <td>2822</td><td>0.93</td><td>0.92</td><td>0.92</td>
+    </tr>
+</tbody>
+</table>
+
+
+
+<h3>Class results</h3>
+
+All matchers were able to generate class correspondences.
+
+<table border="2" frame="sides" rules="groups" align="center">
+<colgroup align="center"/>
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<thead valign="top">
+    <tr>
+        <th></th>
+        <th colspan="4">marvelcinematicuniverse-marvel</th>
+        <th colspan="4">memoryalpha-memorybeta</th>
+        <th colspan="4">memoryalpha-stexpanded</th>
+        <th colspan="4">starwars-swg</th>
+        <th colspan="4">starwars-swtor</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="header">
+        <th></th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+    </tr>
+    <tr class="odd">
+        <td>ALOD2Vec</td>
+        <td>7</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>21</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>29</td><td>1.00</td><td>0.76</td><td>0.62</td>
+        <td>14</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>29</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>21</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>25</td><td>1.00</td><td>0.76</td><td>0.62</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>36</td><td>0.91</td><td>0.80</td><td>0.71</td>
+        <td>32</td><td>1.00</td><td>0.82</td><td>0.69</td>
+        <td>12</td><td>1.00</td><td>0.89</td><td>0.80</td>
+        <td>30</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td>
+        <td>11</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>39</td><td>0.83</td><td>0.77</td><td>0.71</td>
+        <td>34</td><td>1.00</td><td>0.87</td><td>0.77</td>
+        <td>13</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>31</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>19</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>19</td><td>1.00</td><td>0.63</td><td>0.46</td>
+        <td>9</td><td>1.00</td><td>0.57</td><td>0.40</td>
+        <td>27</td><td>1.00</td><td>0.89</td><td>0.80</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>19</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>19</td><td>1.00</td><td>0.63</td><td>0.46</td>
+        <td>9</td><td>1.00</td><td>0.57</td><td>0.40</td>
+        <td>27</td><td>1.00</td><td>0.89</td><td>0.80</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>22</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>27</td><td>1.00</td><td>0.76</td><td>0.62</td>
+        <td>11</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>28</td><td>1.00</td><td>0.89</td><td>0.80</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>27</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>29</td><td>1.00</td><td>0.70</td><td>0.54</td>
+        <td>22</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>30</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>21</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>24</td><td>1.00</td><td>0.70</td><td>0.54</td>
+        <td>11</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>28</td><td>1.00</td><td>0.89</td><td>0.80</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>149</td><td>0.50</td><td>0.53</td><td>0.57</td>
+        <td>171</td><td>0.67</td><td>0.71</td><td>0.77</td>
+        <td>66</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>104</td><td>0.76</td><td>0.81</td><td>0.87</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>21</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>26</td><td>1.00</td><td>0.76</td><td>0.62</td>
+        <td>13</td><td>1.00</td><td>0.89</td><td>0.80</td>
+        <td>29</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td>
+        <td>8</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>26</td><td>1.00</td><td>0.44</td><td>0.29</td>
+        <td>33</td><td>1.00</td><td>0.76</td><td>0.62</td>
+        <td>14</td><td>1.00</td><td>0.75</td><td>0.60</td>
+        <td>29</td><td>1.00</td><td>0.93</td><td>0.87</td>
+    </tr>
+</tbody>
+</table>
+
+
+
+<h3>Property results</h3>
+While last year, most matchers struggled on creating mappings typed as <a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"><code>rdf:Property</code></a> (instead of <a href="http://www.w3.org/2002/07/owl#ObjectProperty"><code>owl:ObjectProperty</code></a> or <a href="http://www.w3.org/2002/07/owl#DatatypeProperty"><code>owl:DatatypeProperty</code></a>, many matchers were able to produce property mappings also in that case.
+
+<table border="2" frame="sides" rules="groups" align="center">
+<colgroup align="center"/>
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<thead valign="top">
+    <tr>
+        <th></th>
+        <th colspan="4">marvelcinematicuniverse-marvel</th>
+        <th colspan="4">memoryalpha-memorybeta</th>
+        <th colspan="4">memoryalpha-stexpanded</th>
+        <th colspan="4">starwars-swg</th>
+        <th colspan="4">starwars-swtor</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="header">
+        <th></th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+    </tr>
+    <tr class="odd">
+        <td>ALOD2Vec</td>
+        <td>21</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>111</td><td>0.84</td><td>0.88</td><td>0.92</td>
+        <td>88</td><td>0.87</td><td>0.91</td><td>0.95</td>
+        <td>53</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>111</td><td>0.98</td><td>0.98</td><td>0.98</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td>
+        <td>9</td><td>1.00</td><td>0.53</td><td>0.36</td>
+        <td>84</td><td>0.76</td><td>0.73</td><td>0.70</td>
+        <td>64</td><td>0.89</td><td>0.85</td><td>0.80</td>
+        <td>12</td><td>1.00</td><td>0.40</td><td>0.25</td>
+        <td>73</td><td>0.98</td><td>0.82</td><td>0.71</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td>
+        <td>24</td><td>0.91</td><td>0.91</td><td>0.91</td>
+        <td>103</td><td>0.98</td><td>0.95</td><td>0.92</td>
+        <td>85</td><td>0.95</td><td>0.95</td><td>0.95</td>
+        <td>61</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>121</td><td>1.00</td><td>0.99</td><td>0.98</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td>
+        <td>7</td><td>1.00</td><td>0.53</td><td>0.36</td>
+        <td>41</td><td>1.00</td><td>0.51</td><td>0.34</td>
+        <td>46</td><td>0.97</td><td>0.80</td><td>0.68</td>
+        <td>42</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>103</td><td>1.00</td><td>0.94</td><td>0.89</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td>
+        <td>7</td><td>1.00</td><td>0.53</td><td>0.36</td>
+        <td>41</td><td>1.00</td><td>0.51</td><td>0.34</td>
+        <td>46</td><td>0.97</td><td>0.80</td><td>0.68</td>
+        <td>42</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>103</td><td>1.00</td><td>0.94</td><td>0.89</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>42</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>103</td><td>1.00</td><td>0.94</td><td>0.89</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td>
+        <td>22</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>112</td><td>0.84</td><td>0.88</td><td>0.92</td>
+        <td>89</td><td>0.87</td><td>0.91</td><td>0.95</td>
+        <td>59</td><td>1.00</td><td>1.00</td><td>1.00</td>
+        <td>117</td><td>0.98</td><td>0.98</td><td>0.98</td>
+    </tr>
+</tbody>
+</table>
+
+
+
+
+
+<h3>Instance results</h3>
+Only AMD, LSMatch, and OTMapOnto did not return any instance matches.
+
+<table border="2" frame="sides" rules="groups" align="center">
+<colgroup align="center"/>
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<colgroup align="center" span="4" />
+<thead valign="top">
+    <tr>
+        <th></th>
+        <th colspan="4">marvelcinematicuniverse-marvel</th>
+        <th colspan="4">memoryalpha-memorybeta</th>
+        <th colspan="4">memoryalpha-stexpanded</th>
+        <th colspan="4">starwars-swg</th>
+        <th colspan="4">starwars-swtor</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="header">
+        <th></th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+        <th>Size</th><th>Prec.</th><th>F-m.</th><th>Rec.</th>
+    </tr>
+    <tr class="odd">
+        <td>ALOD2Vec</td>
+        <td>3065</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13323</td><td>0.92</td><td>0.91</td><td>0.90</td>
+        <td>3285</td><td>0.92</td><td>0.93</td><td>0.93</td>
+        <td>2118</td><td>0.92</td><td>0.82</td><td>0.75</td>
+        <td>2676</td><td>0.92</td><td>0.92</td><td>0.91</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td>
+        <td>4670</td><td>0.85</td><td>0.68</td><td>0.56</td>
+        <td>18319</td><td>0.91</td><td>0.89</td><td>0.87</td>
+        <td>3699</td><td>0.93</td><td>0.93</td><td>0.93</td>
+        <td>3491</td><td>0.90</td><td>0.81</td><td>0.75</td>
+        <td>3835</td><td>0.93</td><td>0.92</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td>
+        <td>3481</td><td>0.66</td><td>0.58</td><td>0.52</td>
+        <td>12864</td><td>0.96</td><td>0.93</td><td>0.91</td>
+        <td>3162</td><td>0.96</td><td>0.94</td><td>0.92</td>
+        <td>2169</td><td>0.93</td><td>0.83</td><td>0.76</td>
+        <td>2619</td><td>0.94</td><td>0.92</td><td>0.91</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td>
+        <td>2559</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13454</td><td>0.88</td><td>0.89</td><td>0.89</td>
+        <td>3165</td><td>0.88</td><td>0.90</td><td>0.93</td>
+        <td>1661</td><td>0.92</td><td>0.74</td><td>0.62</td>
+        <td>2535</td><td>0.92</td><td>0.91</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td>
+        <td>1864</td><td>0.90</td><td>0.69</td><td>0.56</td>
+        <td>10492</td><td>0.95</td><td>0.85</td><td>0.77</td>
+        <td>2517</td><td>0.98</td><td>0.91</td><td>0.84</td>
+        <td>1194</td><td>0.95</td><td>0.67</td><td>0.52</td>
+        <td>2142</td><td>0.95</td><td>0.89</td><td>0.84</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td>
+        <td>2046</td><td>0.86</td><td>0.68</td><td>0.56</td>
+        <td>11293</td><td>0.93</td><td>0.85</td><td>0.78</td>
+        <td>2669</td><td>0.95</td><td>0.89</td><td>0.83</td>
+        <td>1965</td><td>0.93</td><td>0.81</td><td>0.72</td>
+        <td>2607</td><td>0.93</td><td>0.91</td><td>0.90</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td>
+        <td>1901</td><td>0.89</td><td>0.69</td><td>0.57</td>
+        <td>10737</td><td>0.94</td><td>0.85</td><td>0.78</td>
+        <td>2548</td><td>0.98</td><td>0.91</td><td>0.84</td>
+        <td>1471</td><td>0.94</td><td>0.76</td><td>0.63</td>
+        <td>2291</td><td>0.94</td><td>0.90</td><td>0.86</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+        <td>0</td><td>0.00</td><td>0.00</td><td>0.00</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td>
+        <td>111</td><td>0.93</td><td>0.07</td><td>0.04</td>
+        <td>980</td><td>0.96</td><td>0.15</td><td>0.08</td>
+        <td>222</td><td>0.86</td><td>0.16</td><td>0.09</td>
+        <td>23</td><td>0.88</td><td>0.03</td><td>0.01</td>
+        <td>221</td><td>0.94</td><td>0.17</td><td>0.10</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td>
+        <td>3065</td><td>0.86</td><td>0.76</td><td>0.68</td>
+        <td>13327</td><td>0.92</td><td>0.91</td><td>0.90</td>
+        <td>3286</td><td>0.92</td><td>0.93</td><td>0.93</td>
+        <td>2118</td><td>0.92</td><td>0.82</td><td>0.75</td>
+        <td>2676</td><td>0.92</td><td>0.92</td><td>0.91</td>
+    </tr>
+</tbody>
+</table>
+
+
+<h3>Runtime</h3>
+
+<table border="2" frame="sides" rules="groups" align="center">
+
+<thead valign="top">
+    <tr>
+        <th></th>
+        <th>marvelcinematicuniverse-marvel</th>
+        <th>memoryalpha-memorybeta</th>
+        <th>memoryalpha-stexpanded</th>
+        <th>starwars-swg</th>
+        <th>starwars-swtor</th>
+    </tr>
+</thead>
+
+<tbody>
+    <tr class="odd">
+        <td>ALOD2Vec</td>
+        <td>00:05:25</td>
+        <td>00:03:25</td>
+        <td>00:02:08</td>
+        <td>00:05:16</td>
+        <td>00:05:37</td>
+    </tr>
+    <tr class="even">
+        <td>AMD</td>
+        <td>00:00:00</td>
+        <td>00:23:39</td>
+        <td>00:14:08</td>
+        <td>00:00:00</td>
+        <td>00:00:00</td>
+    </tr>
+    <tr class="odd">
+        <td>AML</td>
+        <td>00:14:43</td>
+        <td>00:16:34</td>
+        <td>00:05:24</td>
+        <td>00:06:54</td>
+        <td>00:06:49</td>
+    </tr>
+    <tr class="even">
+        <td>ATMatcher</td>
+        <td>00:04:43</td>
+        <td>00:03:34</td>
+        <td>00:02:08</td>
+        <td>00:04:41</td>
+        <td>00:04:27</td>
+    </tr>
+    <tr class="odd">
+        <td>BaselineAltLabel</td>
+        <td>00:02:45</td>
+        <td>00:01:54</td>
+        <td>00:01:11</td>
+        <td>00:02:54</td>
+        <td>00:02:50</td>
+    </tr>
+    <tr class="even">
+        <td>BaselineLabel</td>
+        <td>00:02:40</td>
+        <td>00:01:50</td>
+        <td>00:01:11</td>
+        <td>00:02:52</td>
+        <td>00:02:51</td>
+    </tr>
+    <tr class="odd">
+        <td>Fine-TOM</td>
+        <td>06:47:31</td>
+        <td>05:03:51</td>
+        <td>01:35:05</td>
+        <td>00:57:10</td>
+        <td>00:31:31</td>
+    </tr>
+    <tr class="even">
+        <td>KGMatcher</td>
+        <td>00:47:19</td>
+        <td>00:50:48</td>
+        <td>00:31:31</td>
+        <td>01:28:55</td>
+        <td>01:16:57</td>
+    </tr>
+    <tr class="odd">
+        <td>LSMatch</td>
+        <td>00:31:04</td>
+        <td>00:19:00</td>
+        <td>00:11:53</td>
+        <td>00:30:34</td>
+        <td>00:30:22</td>
+    </tr>
+    <tr class="even">
+        <td>OTMapOnto</td>
+        <td>00:00:00</td>
+        <td>00:09:57</td>
+        <td>00:06:12</td>
+        <td>00:16:12</td>
+        <td>00:16:04</td>
+    </tr>
+    <tr class="odd">
+        <td>TOM</td>
+        <td>08:01:39</td>
+        <td>08:48:33</td>
+        <td>02:11:48</td>
+        <td>03:07:06</td>
+        <td>01:21:18</td>
+    </tr>
+    <tr class="even">
+        <td>Wiktionary</td>
+        <td>00:12:03</td>
+        <td>00:05:14</td>
+        <td>00:05:38</td>
+        <td>00:09:47</td>
+        <td>00:10:34</td>
+    </tr>
+</tbody>
+</table>
+
+
+
+
+<h2>Organizers</h2>
+<ul>
+<li><a href="http://dws.informatik.uni-mannheim.de/en/people/researchers/sven-hertling/">Sven Hertling</a> (University of Mannheim, Germany), main contact for the track, sven at informatik dot uni-mannheim dot de</li>
+<li><a href="http://www.heikopaulheim.com/">Heiko Paulheim</a> (University of Mannheim, Germany)</li>
+</ul>
+
+<h2><a name="references">References</a></h2>
+<p>[1] Sven Hertling, Heiko Paulheim: The knowledge graph track at OAEI : Gold standards, baselines, and the golden hammer bias. ESWC 2020. [<a href="https://madoc.bib.uni-mannheim.de/54181/1/main.pdf">pdf</a>]</p>
+<p>[2] Sven Hertling, Heiko Paulheim: DBkWik: A Consolidated Knowledge Graph from Thousands of Wikis. International Conference on Big Knowledge 2018. [<a href="http://data.dws.informatik.uni-mannheim.de/dbkwik/ICBK2018_dbkwik.pdf">pdf</a>]</p>
+<p>[3] Alexandra Hofmann, Samresh Perchani, Jan Portisch, Sven Hertling, and Heiko Paulheim. DBkWik: Towards Knowledge Graph Creation from Thousands of Wikis. International Semantic Web Conference (Posters & Demos) 2017. [<a href="http://data.dws.informatik.uni-mannheim.de/dbkwik/iswc2017_poster_dbkwik.pdf">pdf</a>]</p>
+
+
+<div class="address">
+    <div class="footer"><a href="http://oaei.ontologymatching.org/2021/knowledgegraph/index.html">http://oaei.ontologymatching.org/2021/knowledgegraph/index.html</a></div>
+</div>
+
+</body>
+</html>
