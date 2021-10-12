@@ -44,8 +44,7 @@ settings and we calculated precision, recall and f-measure. Systems have
 whole process pipeline for the calculation of execution times, starting 
 from ontologies upload and environment preparation. 
 </p><p>
-We have run the evaluation on Windows 10 (64-bit) desktop with an Intel 
-Core i7-4770 CPU @ 3.40GHz x 4 and allocating 16GB of RAM.
+We have run the evaluation on MacOS laptop with a 2 GHz Quad-Core Intel Core i5 and allocating 16GB of RAM.
 </p>
 
 
@@ -54,7 +53,7 @@ Core i7-4770 CPU @ 3.40GHz x 4 and allocating 16GB of RAM.
 <h2>Results</h2>
 
 
-</p><h3><p>1. Results for the ENVO-SWEET matching task</p></h3>
+</p><h3><p>2. Results for the ENVO-SWEET matching task</p></h3>
 
 <p>AML, LogMap and LogMapLite could handle this task. 
 The system with the highest precision (LogMapLt) 
@@ -93,12 +92,12 @@ ontology, a lot of the false positives come from homonyms.</p>
 <td> 0,829 </td> <td> 0,582 </td> <td class="bold"> 0,684 </td>
 
 
-</tr></tbody><caption><b>Table 1:</b> Results for ENVO-SWEET.</caption>
+</tr></tbody><caption><b>Table 2:</b> Results for ENVO-SWEET.</caption>
 </table>
 
 <p> 
 
-</p><h3><p>2. Results for the ANAEETHES-GEMET matching task</p></h3>
+</p><h3><p>3. Results for the ANAEETHES-GEMET matching task</p></h3>
 
 <p></p>
 This task's thesauri are developed in SKOS. All systems could handle
@@ -128,22 +127,23 @@ not significant in terms of performance.
 <td> 00:00:21 </td><td> 359 </td>
 <td> 0,976 </td> <td> 0,764 </td> <td class="bold"> 0,839 </td>
 
-<tr class="even">
-<td class="text">LogMap</td>
-<td> 00:21:58 </td><td> 1844 </td>
-<td> 0,177 </td> <td> 0,982 </td> <td class="bold"> 0,301 </td>
-
-</tr><tr class="odd">
+</tr><tr class="even">
 <td class="text">LogMapLt</td>
 <td> 00:00:10 </td><td> 184 </td>
 <td> 0,840 </td> <td> 0,458 </td> <td class="bold"> 0,593 </td>
 
+<tr class="odd">
+<td class="text">LogMap</td>
+<td> 00:21:58 </td><td> 1844 </td>
+<td> 0,177 </td> <td> 0,982 </td> <td class="bold"> 0,301 </td>
 
-</tr></tbody><caption><b>Table 2:</b> Results for ANAEETHES-GEMET.</caption>
+
+
+</tr></tbody><caption><b>Table 3:</b> Results for ANAEETHES-GEMET.</caption>
 </table>
 
 
-</p><h3><p>3. Results for the AGROVOC-NALT matching task</p></h3>
+</p><h3><p>4. Results for the AGROVOC-NALT matching task</p></h3>
 
 <p>
 This task has been managed only by AML. All other systems failed in 
@@ -173,7 +173,7 @@ mappings to reevaluate the precision and f-measure. This years results are sligh
 
 
 
-</tr></tbody><caption><b>Table 3:</b> Results for AGROVOC-NALT.</caption>
+</tr></tbody><caption><b>Table 4:</b> Results for AGROVOC-NALT.</caption>
 </table>
 
 </p><h3><p>4. Results for the  NCBITAXON-TAXREFLD matching task</p></h3>
