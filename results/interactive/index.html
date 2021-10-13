@@ -433,7 +433,7 @@ In the evaluation, we look at how interacting with the user improves the matchin
 The SEALS client was modified to allow interactive matchers to ask an Oracle.
 The interactive matcher can present a correspondence to the Oracle, which then tells the system whether the correspondence is right or wrong.
 Since 2016, we have extended this functionality - a matcher can present simultaneously several correspondences to the Oracle.
-Since 2015, in addition to emulating the perfect user, we have considered domain experts with variable error rates which reflects a more realistic scenario where a (simulated) user does not necessarily provide a correct answer. 
+Since 2015, in addition to emulating the perfect user, we have considered domain experts with variable error rates which reflects a more realistic scenario where a (simulated) user does not necessarily provide a correct answer.
 We experiment with three different error rates, 0.1, 0.2 and 0.3. The errors were randomly introduced into the reference alignment with given rates.
 </p>
 <p>
@@ -564,7 +564,7 @@ The "Precision" value affects the true positives and false positives, and the "N
   The same trend is observed for the number of total and distinct mappings requests that ALIN makes to the user - when the error rate increases the number of questions to the user decreases.
 -->
   The numbers of total requests and distinct mappings for AML increase with the error rate grows from 0 to 0.3.
-  A different trend is observed in ALIN. There is a decrease from 0.0 to 0.1 but slightly increase from 0.1 to 0.2. From 0.2 to 0.3, there is a slightly decrease agian. 
+  A different trend is observed in ALIN. There is a decrease from 0.0 to 0.1 but slightly increase from 0.1 to 0.2. From 0.2 to 0.3, there is a slightly decrease agian.
   Different from AML containing one mapping in one user interaction and not asking the user the same question twice as the value of total requests and distinct mappings are almost equal, ALIN combines several mappings in one request to the user.
   The two numbers for LogMap are same through the different error rates.
   <!--
@@ -607,7 +607,7 @@ The "Precision" value affects the true positives and false positives, and the "N
    <!--
   The participants this year are partly same as in 2017 and 2018.
 -->
-   
+
   AML and LogMap have participated in the track since it has been established in 2013.
   ALIN has participated since 2016.
   The running time for AML, ALIN and LogMap have a significantly decrease.
@@ -643,7 +643,7 @@ ALIN is the only system that makes more correct requests against incorrect reque
 <p>
 When systems are evaluated using an<b> all-knowing Oracle</b>, all the participants present a higher F-measure than the one they obtained non-interactively except AML. The interactive F-measure of AML is lower than the non-interactive one around 2 percentage.
 ALIN shows the greatest improvement, with around 20 percentage points increase in F-measure, and also the highest F-measure in absolute terms when questioning the Oracle.
-LogMap improved by 5.3 percentage points. 
+LogMap improved by 5.3 percentage points.
 The substantial improvement of ALIN is mostly supported by gains in recall (around 26.2 percentage points), whereas LogMap show more balanced improvements.
 </p>
 <p>
@@ -689,7 +689,7 @@ The participants this year are partly the same systems as in 2018.
 -->
 The variation trends with respect to precision, recall, and F-measure in ALIN and LogMap between interactive and non-interactive are similar.
 <!--The influence due to the different error rates among these measures is also similar.-->
-AML has similar results when an <b>error rate is introduced. But, it shows a decrease in terms of Precision, Recall and F-measure compared to last year in error rate 0.0 case.
+AML has similar results when an error rate is introduced. But, it shows a decrease in terms of Precision, Recall and F-measure compared to last year in error rate 0.0 case.
 <!--in terms of distinct mappings,the number of requests, but precision and recall in error rate 0.0 shows a decrease.-->
 LogMap shows similar results in comparison to the last year. ALIN has an increase on distinct mappings,the number of requests,Precision and F-measure.
 <!--
@@ -783,7 +783,7 @@ AML's request intervals are around 4ms for the Anatomy dataset and less than 1 m
   Heiko Paulheim, Sven Hertling, Dominique Ritze. "Towards Evaluating Interactive Ontology Matching Tools".
   ESWC 2013. <a href="http://eswc-conferences.org/sites/default/files/papers2013/paulheim.pdf">[pdf]</a>
   </p>
-  
+
 <p>
 Zlatan Dragisic, Valentina Ivanova, Patrick Lambrix, Daniel Faria, Ernesto Jimenez-Ruiz and Catia Pesquita. "User validation in ontology alignment".
 ISWC 2016. <a href="http://www.cs.ox.ac.uk/files/8268/oaei-user-interactive-track.pdf">[paper]</a>
