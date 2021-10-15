@@ -21,6 +21,7 @@ var data = new Array(
 "LogMapBio","1043","1586","0.874","0.894","0.914","0.773","+",
 "ALOD2Vec","261","1403","0.828","0.796","0.766","0.382","-",
 "LogMap","7","1402","0.917","0.881","0.848","0.602","+",
+"Lily","430","1517","0.901","0.901","0.902","0.747","-",
 "AMD","3","1167","0.96","0.835","0.739","0.316","-",
 "ATMatcher","146","1037","0.978","0.794","0.669","0.133","-",
 "LSMatch","98","940","0.997","0.763","0.618","0.012","-",
@@ -170,9 +171,9 @@ function writeTable(Array) {
           content += "<tr bgcolor=\"FFDDFF\">";
       }
 
-  <!-- StringEquiv is the last row. 112=8*14 -->
+  <!-- StringEquiv is the last row. 120=8*15 -->
 
-	  if(Array[i * columns] == data[112]) {
+	  if(Array[i * columns] == data[120]) {
           content += "<tr bgcolor=\"DCDCDC\">";
       }
 
@@ -297,17 +298,17 @@ Using the Pellet reasoner we also checked whether the generated alignment is coh
 <h2>Results</h2>
 <p>
     In the following, we analyze all participating systems that could generate an alignment.
-    The listing comprises of 14 entries. LogMap participated with different versions, namely LogMap, LogMapBio, and a lightweight version LogMapLite that uses only some core components as in previous years.
-    The four systems TOM, Fine-TOM, LSMatch , OTMapOnto and AMD participated in the anatomy track this year for the first time. The rest of the systems have participated in OAEI for more than two years.
+    The listing comprises of 15 entries. LogMap participated with different versions, namely LogMap, LogMapBio, and a lightweight version LogMapLite that uses only some core components as in previous years.
+    The five systems TOM, Fine-TOM, LSMatch, OTMapOnto and AMD participated in the anatomy track this year for the first time. The rest of the systems have participated in OAEI for more than two years.
     <!--
 POMAP++ with the previous version POMap in 2017, POMAP++ in 2018. The other one is FCAMap-KG with the previous version FCA_MAP in 2016, FCAMapX in 2018.
 -->
-The previous time ALIN, AML and LogMap (all versions) participated in the anatomy track was last year.
+The previous time ALIN, AML Lily and and LogMap (all versions) participated in the anatomy track was last year.
 LogMap is a constant participant since 2011.
 AML joined the track in 2013.
 ALIN joined in 2016.
 For more details, we refer the reader to the papers presenting the systems.
-Thus, this year we have 10 different systems (not counting different versions) which generated an alignment.
+Thus, this year we have 12 different systems (not counting different versions) which generated an alignment.
 For GMap, we used its results running on a different configuration since the system needs more RAM.
 Thus, the execution time for GMap (marked with * in the table) is not fully comparable to the other systems.
 </p>
@@ -319,7 +320,7 @@ Thus, the execution time for GMap (marked with * in the table) is not fully comp
 <div id="table"></div>
 </center>
 <p>
-    This year 6 out of 14 systems were able to achieve the alignment task in less than 100 seconds.
+    This year 6 out of 15 systems were able to achieve the alignment task in less than 100 seconds.
     These are AML, LogMapLite, LogMap, AMD, LSMatch and OTMapOnto.
 	  In 2020 and 2019, there were 4 out of 11 and 5 out of 12 systems respectively which generated an alignment in this time frame.
     Similarly to the last 9 years, LogMapLite has the shortest run time.
@@ -330,13 +331,13 @@ Thus, the execution time for GMap (marked with * in the table) is not fully comp
     </p>
     <p>
         The table also shows the results for Precision, F-measure, recall+ and the size of the alignments.
-        Regarding F-measure, the top three ranked systems are AML, LogMapBio and LogMap.
+        Regarding F-measure, the top three ranked systems are AML, Lily and LogMapBio.
         Among these, AML achieved the highest F-measure (0.941). AML and different versions of LogMap show similar results to those from 2020.
         <!--
             Other long-term participants in the track showed comparable results in terms of F-measure to their results last year and at least as good as the results of the best systems in OAEI 2007-2010.
         -->
 
-        Regarding recall+, AML, LogMapLite and Wiktionary show similar results as earlier.
+        Regarding recall+, AML, LogMapLite, Lily and Wiktionary show similar results as earlier.
         LogMapBio had an decrease from 0.801 in 2019 to 0.74 in 2020, but a increase to 0.773 in 2021.
         ALIN has an increase on recall+ from 0.382 in 2020 to 0.438 in 2021.
         The new systems in 2020 do not show high values for recall+.
@@ -346,8 +347,8 @@ Thus, the execution time for GMap (marked with * in the table) is not fully comp
         -->
         Compared with last year's results, LogMapBio generated 42 more correspondences.
         </p>
-        This year 12 out of 14 systems achieved an F-measure higher than the baseline which is based on (normalized) string equivalence (StringEquiv in the table).
-        Among these 12 systems, AMD, ATMatcher, TOM and Fine-TOM are new participants.
+        This year 13 out of 15 systems achieved an F-measure higher than the baseline which is based on (normalized) string equivalence (StringEquiv in the table).
+        Among these 13 systems, AMD, ATMatcher, TOM and Fine-TOM are new participants.
 
 <!--Regarding systems participating in the anatomy track this year for the second time, SANOM shows increases in F-measure from 0.828 to 0.865 and Recall+ from 0.419 to 0.632 respectively, KEPLER and Lily keep the same performance, both POMAP++ (POMap in 2017) and FCAMapX (FCA_Map in 2016) have decreases in F-measure and Recall+.
 -->
@@ -361,13 +362,13 @@ Thus, the execution time for GMap (marked with * in the table) is not fully comp
 
 
 <p>
-    The number of participating systems varies between the years. In 2021, there are two more participants than in 2020.
+    The number of participating systems varies between the years. In 2021, there are four more participants than in 2020.
     <!--In 2019, there are two less participants than in 2018, but one more than that in 2017.
     -->
     As noted earlier there are newly-joined systems as well as long-term participants.
     </p>
     <p>
-    Similarly to last year, AML sets the top result for the anatomy track with respect to the F-measure. Following AML, LogMapBio has the second and LogMap has the third best results of F-measure.
+    Similarly to last year, AML sets the top result for the anatomy track with respect to the F-measure. Following AML, Lily has the second and LogMapBio has the third best results of F-measure.
     </p>
 <!--
 <h3>Acknowledgements</h3>
