@@ -17,10 +17,8 @@
 
 <h2><a name="participants">Participants</a></h2><a name="participants">
 <p>
-This year, we have only 3 track participants out of the 17 OAEI 2021 
-participating systems. The 3 systems (AML, LogMap, 
-LogMapLite) managed to generate an 
-output for at least one of the track tasks. 
+This year, we have 7 track participants out of the 17 OAEI 2021 
+participating systems. The seven systems (AML, ATMatcher, LogMap, LogMapBio, LogMapLt, ALOD2Vec and KGMatcher) managed to generate an output for at least one of the track tasks.
 </p>
 
 <!--
@@ -38,13 +36,13 @@ These alignments are the raw results that the following report is based on.
 <h2>Experimental setting</h2>
 
 <p>
-We conducted experiments by executing each system in its standard 
+We conducted experiments using the MELT client. We executed each system in its standard 
 settings and we calculated precision, recall and f-measure. Systems have
- been ordered in terms of f-measure. This year, we did consider the 
-whole process pipeline for the calculation of execution times, starting 
-from ontologies upload and environment preparation. 
+ been ordered in terms of f-measure. The execution times are calculated considering the
+whole process pipeline, starting 
+from ontologies upload and environment preparation.
 </p><p>
-We have run the evaluation on MacOS laptop with a 2 GHz Quad-Core Intel Core i5 and allocating 16GB of RAM.
+We have run the evaluation on two different machines: a Windows 10 (64-bit) desktop with an Intel Core i7-4770 CPU @ 3.40GHz x 4, allocating 16GB of RAM as well as on a MacOS laptop with a 2 GHz Quad-Core Intel Core i5 and allocating 16GB of RAM.
 </p>
 
 
@@ -55,12 +53,12 @@ We have run the evaluation on MacOS laptop with a 2 GHz Quad-Core Intel Core i5 
 
 </p><h3><p>1. Results for the ENVO-SWEET matching task</p></h3>
 
-<p>AML, LogMap and LogMapLite could handle this task. 
-The system with the highest precision (LogMapLt) 
+<p>All systems could handle this task. 
+The systems with the highest precision (LogMapLt and ATMatcher) 
 achieved the lowest recall. AML generated a bigger alignment set with a high number
  of subsumption mappings, it still achieved the best F-measure for the 
 task. It is worth nothing that due the specific structure of the SWEET 
-ontology, a lot of the false positives come from homonyms.</p>
+ontology, a lot of the false positives come from homonyms. KGMatcher generated non meaningful mappings with a very low measure.</p>
 
 <table cellspacing="0" cellpadding="4">
 
@@ -89,8 +87,18 @@ ontology, a lot of the false positives come from homonyms.</p>
 </tr><tr class="odd">
 <td class="text">LogMapLt</td>
 <td> 00:12:12 </td><td> 576 </td>
-<td> 0,829 </td> <td> 0,582 </td> <td class="bold"> 0,684 </td>
+<td> 0,829 </td> <td> 0.568 </td> <td class="bold"> 0,684 </td>
 
+
+</tr><tr class="even">
+<td class="text">ATMatcher</td>
+<td> 00:00:06 </td><td> 572 </td>
+<td> 0,817 </td> <td> 0,569 </td> <td class="bold"> 0,671 </td>
+
+</tr><tr class="odd">
+<td class="text">KGMatcher</td>
+<td> 00:00:32 </td><td> 2 </td>
+<td> 1,0 </td> <td> 0,002 </td> <td class="bold"> 0,005 </td>
 
 </tr></tbody><caption><b>Table 1:</b> Results for ENVO-SWEET.</caption>
 </table>
@@ -100,11 +108,11 @@ ontology, a lot of the false positives come from homonyms.</p>
 </p><h3><p>2. Results for the ANAEETHES-GEMET matching task</p></h3>
 
 <p></p>
-This task's thesauri are developed in SKOS. All 3 systems could handle
+This task's thesauri are developed in SKOS. AML, LogMap and LogMapLt could handle
  the files in their original format. 
-AML achieves the best results. LogMap took a much longer time due to 
+AML achieves the best results. ATMatcher had a better recall and an acceptable precision. LogMap and LogMapBio took a much longer time due to 
 downloading 10 mediating ontologies from BioPortal, still the gain is 
-not significant in terms of performance.
+not significant in terms of performance. ALOD2Vec generated a huge set of non meaningful mappings and KGMatcher a very low number of mappings, both led to a very low measure.
 <p> 
 
 <table cellspacing="0" cellpadding="4">
@@ -119,18 +127,25 @@ not significant in terms of performance.
 <td class="header"> Precision </td><td class="header"> &nbsp;Recall&nbsp; </td> <td class="header"> F-measure </td>
 </tr>
 
-
-
-
 </tr><tr class="odd">
 <td class="text">AML</td>
 <td> 00:00:21 </td><td> 359 </td>
 <td> 0,976 </td> <td> 0,764 </td> <td class="bold"> 0,839 </td>
 
 </tr><tr class="even">
+<td class="text">ATMatcher</td>
+<td> 00:00:08 </td><td> 486 </td>
+<td> 0,631 </td> <td> 0,919 </td> <td class="bold"> 0,748 </td>
+
+</tr><tr class="odd">
 <td class="text">LogMapLt</td>
 <td> 00:00:10 </td><td> 184 </td>
 <td> 0,840 </td> <td> 0,458 </td> <td class="bold"> 0,593 </td>
+
+<tr class="even">
+<td class="text">LogMapBio</td>
+<td> 00:19:03 </td><td> 1844 </td>
+<td> 0,177 </td> <td> 0,982 </td> <td class="bold"> 0,301 </td>
 
 <tr class="odd">
 <td class="text">LogMap</td>
@@ -138,6 +153,15 @@ not significant in terms of performance.
 <td> 0,177 </td> <td> 0,982 </td> <td class="bold"> 0,301 </td>
 
 
+<tr class="even">
+<td class="text">ALOD2Vec</td>
+<td> 00:01:43 </td><td> 5890 </td>
+<td> 0,055 </td> <td> 0,973 </td> <td class="bold"> 0,104 </td>
+
+</tr><tr class="odd">
+<td class="text">KGMatcher</td>
+<td> 00:00:32 </td><td> 12 </td>
+<td> 0,916 </td> <td> 0,033 </td> <td class="bold"> 0,063 </td>
 
 </tr></tbody><caption><b>Table 2:</b> Results for ANAEETHES-GEMET.</caption>
 </table>
@@ -169,7 +193,7 @@ mappings to reevaluate the precision and f-measure. This years results are sligh
 <tr class="odd">
 <td class="text">AML</td>
 <td> 00:03:16 </td><td> 18102 </td>
-<td> 0,853 </td> <td> 0,904 </td> <td class="bold"> 0.877 </td>
+<td> 0,853 </td> <td> 0,904 </td> <td class="bold"> 0,877 </td>
 
 
 
