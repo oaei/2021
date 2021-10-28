@@ -1,4 +1,4 @@
-<style type="text/css">
+  <style type="text/css">
 .tg  {border-collapse:collapse;border-spacing:0;}
 .tg td{font-family:Arial, sans-serif;font-size:14px;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
 .tg th{font-family:Arial, sans-serif;font-size:14px;font-weight:normal;padding:10px 5px;border-style:solid;border-width:1px;overflow:hidden;word-break:normal;border-color:black;}
@@ -20,7 +20,7 @@
 
 <h1>Complex track - Populated Enslaved subtrack - Evaluation</h1>
 
-<p>There are three alignment systems enrolled in the complex track, which are AMLC, AROA, and CANARD. Besides these three systems, we also evaluated other alignment systems. The systems were run on the Populated Enslaved dataset [1], and output alignments were evaluated as described below.</p>
+<p>There are three alignment systems enrolled in the complex track, which are AMD, AMLC, and AROA. Besides these three systems, we also evaluated other alignment systems. The systems were run on the Populated Enslaved dataset [1], and output alignments were evaluated as described below.</p>
 
 <h2>Evaluation Methodology</h2>
 
@@ -124,7 +124,7 @@
 <p>The output alignments as well as the detailed results of the systems over the Populated enslaved dataset are downloadable <a href="./popenslaved_results_2021.zip">here</a>.</p>
 
 <ul>
-<li> AMLC, AROA, CANARD, LogMap, LopMapBio, LogMapKG, and LogMapLt can generate alignment on the populated enslaved dataset. Therein, AMLC, AROA, and CANARD were the only systems can generate the complex alignment on this benchmark. AROA and CANARD both utilized the instance data while AMLC focused on lexical and terminological techniques. Table 2 shows the final performance of each system, including the number of correct simple and complex correspondences found by each system. </li>
+<li> AMLC, AROA, and LogMap can generate alignment on the populated enslaved dataset. Therein, AMLC, AROA, and LogMap can generate the complex alignment on this benchmark. AROA utilized the instance data while AMLC focused on lexical and terminological techniques. Table 2 shows the final performance of each system, including the number of correct simple and complex correspondences found by each system. </li>
 </ul>
 </p>
 
@@ -159,12 +159,12 @@
   </tr>
   <tr>
     <td class="tg-baqh">AMLC</td>
-    <td class="tg-baqh"><b>12</td>
+    <td class="tg-baqh">4</td>
     <td class="tg-baqh">0</td>
-    <td class="tg-baqh">18</td>
-    <td class="tg-baqh">0.73</td>
-    <td class="tg-baqh">0.28</td>
-    <td class="tg-baqh">0.40</td>
+    <td class="tg-baqh">2</td>
+    <td class="tg-baqh">0.46</td>
+    <td class="tg-baqh">0.12</td>
+    <td class="tg-baqh">0.18</td>
   </tr>
   <tr>
     <td class="tg-baqh">AROA</td>
@@ -176,19 +176,19 @@
     <td class="tg-baqh"><b>0.51</td>
   </tr>
   <tr>
-    <td class="tg-baqh">CANARD</td>
-    <td class="tg-baqh">3</td>
+    <td class="tg-baqh">LogMap</td>
+    <td class="tg-baqh"><b>12</td>
     <td class="tg-baqh">0</td>
-    <td class="tg-baqh">16</td>
-    <td class="tg-baqh">0.42</td>
-    <td class="tg-baqh">0.13</td>
+    <td class="tg-baqh">18</td>
+    <td class="tg-baqh">0.69</td>
+    <td class="tg-baqh">0.11</td>
     <td class="tg-baqh">0.19</td>
   </tr>
 </table>
 </div>
 
 <h2>Discussion</h2>
-There are seven systems can produce the complex alignment on Populated Enslaved dataset. Among these found alignments, all correspondences from LogMap, LopMapBio, LogMapKG, and LogMapLt between Enslaved Ontology and Enslaved Wikibase repository are 1-to-1 equivalence. Since the results of these system only contain small number of simple alignment, we do not report the results of these systems this year. Instead, AMLC, AROA, and CANARD can produce complex alignments. The relaxed precision of AMLC and AROA looks fair, while CANARD reports a lower relaxed precision. AROA detected the largest number of the complex correspondences among three systems, while the AMLC outputs the largest number of the simple correspondences. But, it is not surprising that the low recall reflects that the current ontology alignment systems are not capable of identifying more complex relations, which we hope that it will be improved in the next future years.
+There are three systems can produce the complex alignment on Populated Enslaved dataset. Among these found alignments, AMLC, AROA, and Logmap can produce complex alignments. The relaxed precision of AROA and LogMap looks fair, while AMLC reports a lower relaxed precision. AROA detected the largest number of the complex correspondences among three systems, while the Logmap outputs the largest number of the simple correspondences. But, it is not surprising that the low recall reflects that the current ontology alignment systems are not capable of identifying more complex relations, which we hope that it will be improved in the next future years.
 
 <h2>References</h2>
 <p>[1] Lu Zhou, Cogan Shimizu, Pascal Hitzler, Alicia M. Sheill, Seila Gonzalez Estrecha, Catherine Foley, Duncan Tarr, Dean Rehberger. The Enslaved Dataset: A Real-world Complex Ontology Alignment Benchmark using Wikibase. In: Conference on Information and Knowledge Management, ACM, 2020.</p>

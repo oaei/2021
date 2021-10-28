@@ -20,7 +20,7 @@
 
 <h1>Complex track - Populated GeoLink subtrack - Evaluation</h1>
 
-<p>There are three alignment systems enrolled in the complex track, which are AMLC, AROA, and CANARD. Besides these three systems, we also evaluated other alignment systems. The systems were run on the Populated GeoLink dataset [1], and output alignments were evaluated as described below.</p>
+<p>There are three alignment systems enrolled in the complex track, which are AMD, AMLC, and AROA. Besides these three systems, we also evaluated other alignment systems. The systems were run on the Populated GeoLink dataset [1], and output alignments were evaluated as described below.</p>
 
 <h2>Evaluation Methodology</h2>
 
@@ -124,7 +124,7 @@
 <p>The output alignments as well as the detailed results of the systems over the Populated GeoLink dataset are downloadable <a href="./popgeolink_results_2021.zip">here</a>.</p>
 
 <ul>
-<li> AMLC, AROA, CANARD, LogMap, LogMapKG, and LogMapLt can generate alignment on the Populated GeoLink dataset. Therein, AROA, and CANARD were the only systems can generate the complex alignment on Populated GeoLink benchmark. AROA and CANARD both utilized the instance data. Table 2 shows the final performance of each system, including the number of correct simple and complex correspondences found by each system. </li>
+<li> AMLC, AROA, LogMap can generate alignment on the Populated GeoLink dataset. Therein, AMLC and AROA were the only systems can generate the complex alignment on Populated GeoLink benchmark. AROA utilized the instance data. Table 2 shows the final performance of each system, including the number of correct simple and complex correspondences found by each system. </li>
 </ul>
 </p>
 
@@ -159,30 +159,21 @@
   </tr>
   <tr>
     <td class="tg-baqh">AMLC</td>
-    <td class="tg-baqh">13</td>
+    <td class="tg-baqh">12</td>
     <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0.50</td>
-    <td class="tg-baqh">0.23</td>
-    <td class="tg-baqh">0.32</td>
+    <td class="tg-baqh">7</td>
+    <td class="tg-baqh">0.49</td>
+    <td class="tg-baqh">0.22</td>
+    <td class="tg-baqh">0.30</td>
   </tr>
   <tr>
     <td class="tg-baqh">AROA</td>
     <td class="tg-baqh"><b>15</td>
     <td class="tg-baqh"><b>3</td>
     <td class="tg-baqh"><b>22</td>
-    <td class="tg-baqh">0.87</td>
+    <td class="tg-baqh"><b>0.87</td>
     <td class="tg-baqh"><b>0.46</td>
     <td class="tg-baqh"><b>0.60</td>
-  </tr>
-  <tr>
-    <td class="tg-baqh">CANARD</td>
-    <td class="tg-baqh"><b>15</td>
-    <td class="tg-baqh">2</td>
-    <td class="tg-baqh">17</td>
-    <td class="tg-baqh"><b>0.89</td>
-    <td class="tg-baqh">0.39</td>
-    <td class="tg-baqh">0.54</td>
   </tr>
   <tr>
     <td class="tg-baqh">LogMap</td>
@@ -193,29 +184,11 @@
     <td class="tg-baqh">0.18</td>
     <td class="tg-baqh">0.29</td>
   </tr>
-  <tr>
-    <td class="tg-baqh">LogMapKG</td>
-    <td class="tg-baqh">10</td>
-    <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0.85</td>
-    <td class="tg-baqh">0.18</td>
-    <td class="tg-baqh">0.29</td>
-  </tr>
-  <tr>
-    <td class="tg-baqh">LogMapLt</td>
-    <td class="tg-baqh">14</td>
-    <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0</td>
-    <td class="tg-baqh">0.69</td>
-    <td class="tg-baqh">0.25</td>
-    <td class="tg-baqh">0.36</td>
-  </tr>
 </table>
 </div>
 
 <h2>Discussion</h2>
-There are six systems can produce the alignment on the Populated GeoLink dataset. Among these found alignments, all correspondences from AMLC, LogMap, LogMapKG, and LogMapLt between GeoLink Base Ontology (GBO) and GeoLink Modular Ontology (GMO) are 1-to-1 simple equivalence. Only AROA, and CANARD can produce complex alignments. The relaxed precision of most of the systems are still relatively high, which means that the traditional ontology alignment systems can handle the simple relations in real-world ontologies as well, since the Populated GeoLink benchmark is created based on a real-world case. But, it is not surprising that the low recall reflects that the current ontology alignment systems are not capable of identifying more complex relations, which we hope that it will be improved in the next future years.
+There are only three systems can produce the alignment on the Populated GeoLink dataset. Among these found alignments, all correspondences from LogMap between GeoLink Base Ontology (GBO) and GeoLink Modular Ontology (GMO) are 1-to-1 simple equivalence. Only AMLC and AROA can produce complex alignments. The relaxed precision of most of the systems are still relatively high, which means that the traditional ontology alignment systems can handle the simple relations in real-world ontologies as well, since the Populated GeoLink benchmark is created based on a real-world case. But, it is not surprising that the low recall reflects that the current ontology alignment systems are not capable of identifying more complex relations, which we hope that it will be improved in the next future years.
 
 <h2>References</h2>
 <p>[1] Lu Zhou, Michelle Cheatham, Adila Krisnadhi, Pascal Hitzler. GeoLink DataSet: A Complex Alignment Benchmark from Real-world Ontology. In: Data Intellegence. Volume 2, Issue 3, Pages 353-378, MIT Press, Proceedings, 2020. </p>
