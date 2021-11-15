@@ -282,14 +282,26 @@ The same three subtasks as described for the <a href="#hydrography">hydrography<
 The evaluation of the systems will be performed by computing relaxed precision and recall for three tasks. The reference alignment can be downloaded from <a href="../complex/enslaved/enslaved-wikidata.edoal">here</a>.
 
 <a name="taxonomy"><h3>Taxon dataset</h3></a>
-<h4>Ontologies and correspondences</h4>
-<p>The Taxon dataset is composed of 4 ontologies which describe the classification of species: <a href="http://ontology.irstea.fr/pmwiki.php/Site/AgronomicTaxon?userlang=en">AgronomicTaxon</a>, <a href="http://aims.fao.org/standards/agrovoc/access-agrovoc">Agrovoc</a>, <a href="https://wiki.dbpedia.org/">DBpedia</a> and <a href="http://agroportal.lirmm.fr/ontologies/TAXREF-LD">TaxRef-LD</a>. All the ontologies are populated.
-The common scope of these ontologies is plant taxonomy. 
-The alignments were manually created with the help of one expert and involve only logical constructors.
+
+<h4> Dataset description</h4>
+
+<p>The Taxon dataset is composed of four taxonomic registers represented as knowledge bases, that contain knowledge about plant taxonomy: AgronomicTaxon, AGROVOC, TAXREF-LD and DBpedia, each having somewhat different space coverage. The taxonomy domain is not easy to understand for non-experts. A taxon is a scientific hypothesis stating that a set of specimens (biological individuals) belong to the same taxonomic group due to some common characteristics, such as similar physical traits. Some scientific names are associated to this set. However the scientific consensus about taxonomy constantly evolves. In light of new scientific evidence, multiple types of name recombinations may occur: two taxa could be merged into a single one, an existing taxon may be split into two separate taxa, or a species could move to different genus.</p>
+
+<p>For example, taxonomists decided that 'Delphinus capensis Gray, 1828' and 'Delphinus delphis Linnaeus, 1758' are the same biological entity, based on morphological or molecular data. In addition to this, the Code of zoological nomenclature rules that this species must be called 'Delphinus delphis Linnaeus, 1758' as per the principle of priority. Therefore, a taxon may have a prefered name, the one used to denote the taxon at a certain time, and some synonyms that record changes. All of these may change over time according to the rules of nomenclature. All the names and their recombinations are published come from in scientific literature.</p>
+
+<h4>Ontologies</h4>
+
+<p>The Taxon dataset is composed of 4 ontologies which describe the classification of species: <a href="http://ontology.irstea.fr/pmwiki.php/Site/AgronomicTaxon?userlang=en">AgronomicTaxon</a>, <a href="http://aims.fao.org/standards/agrovoc/access-agrovoc">Agrovoc</a>, <a href="https://wiki.dbpedia.org/">DBpedia</a> and <a href="http://agroportal.lirmm.fr/ontologies/TAXREF-LD">TaxRef-LD</a>. All the ontologies are populated. The common scope of these ontologies is plant taxonomy. 
 This dataset extends the one proposed in [3] by adding the TaxRef-LD ontology.</p>
 
-<!--Parler d'alignement de référence alors qu'on mesure seulement la pertinence des sorties ?-->
+<p>The four taxonomic registers in the AOEI Taxon dataset adopt somewhat different approaches to model nomenclatural and/or taxonomic information using the Semantic Web standards. TAXREF-LD models the taxon as an OWL class and the scientific names as instances of skos:Concept. Agrovoc and AgronomicTaxon mix taxonomy and nomenclature, representing the taxon and only its prefered scientific name with the same instance of skos:Concept (they propose an extension of the SKOS skos model to record store taxon information and scientific name information). DBPpedia models the taxon and its scientific name as an instance of a class representing the taxonomic rank (species, genus, kingdom...), and provides the synonym names with a specific property. For more information about theise different models see [3] and [10]. </p>
 
+<p>For summing up, two main challenges make the alignment task difficult: </p>
+
+<ul>
+<li>Challenge C1: The modelling discrepancies described above entail that alignments should be able to "cross" modelling perspectives, e.g. aligning an OWL class with a SKOS concept.</li>
+<li>Challenge C2: Situations occur where all taxonomic registers are not on the same page regarding taxonomic consensus. For instance, a register A may retain name X as the reference name, while register B may consider name X as a synonym of name Y. Therefore, an ideal alignment system should detect that taxon X in register A is closely related to taxon Y in register B.</li>
+</ul>
 
 
 <!--
@@ -303,11 +315,10 @@ SPARQL endpoints
 -->
 
 <h4>Evaluation modalities</h4>
-<p>The evaluation of this dataset is task-oriented. We will evaluate the generated correspondences using a SPARQL query rewriting system and manually measure their ability of answering a set of queries over each dataset. The alignments have to be in EDOAL. The systems will be evaluated on a subset of the dataset (common scope). The evaluation is blind.</p>
+<p>In 2021, we will manually evaluate the generated correspondences. The evaluation is blind.</p>
 
 
 <h2>Organizers</h2>
-<!--p>TODO: give main contacts for each dataset ? add your email if you wish</p-->
 <ul>
 
 <li>Florence Amardeilh (Elzeard.co, France),  florence [.] amardeilh [at] elzeard [.] co</li>
@@ -338,6 +349,9 @@ SPARQL endpoints
 <p>[8] Lu Zhou, Michelle Cheatham, Adila Krisnadhi, Pascal Hitzler. GeoLink DataSet: A Complex Alignment Benchmark from Real-world Ontology. In: Data Intellegence. MIT Press, Proceedings, 2019.</p>
 
 <p>[9] Lu Zhou, Cogan Shimizu, Pascal Hitzler, Alicia M. Sheill, Seila Gonzalez Estrecha, Catherine Foley, Duncan Tarr, Dean Rehberger. The Enslaved Dataset: A Real-world Complex Ontology Alignment Benchmark using Wikibase. In: Conference on Information and Knowledge Management, ACM, 2020.</p>
+
+<p>[10] F. Michel, O. Gargominy, S. Tercerie, C. Faron. A Model to Represent Nomenclatural and Taxonomic Information as Linked Data. Application to the French Taxonomic Register, TAXREF. In Proceedings of the ISWC2017 workshop on Semantics for Biodiversity (S4BioDiv), Vol. 1933. Vienna, Austria: CEUR, 2017.</p>
+
 
 <div class="address">
 <div class="footer"><a href="http://oaei.ontologymatching.org/2021/complex/index.html">http://oaei.ontologymatching.org/2021/complex</a></div>
