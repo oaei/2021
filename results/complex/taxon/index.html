@@ -70,14 +70,14 @@
 
   <h2>Participants</h2>
 
-  <p>Two systems have been submitted to the Complex track: AMLC and AMD. Only AMLC was able to generated complex correspondences, with AMD having problem to parse the ontologies.<p>
+  <p>Only two systems applied for the complex track: AMLC and AMD, among which only AMLC was able to produce results. AMD was not able to parse the files, hence it produced no result.<p>
 
-  <p>We have also run systems generating simple correspondences, as presented below.</p>
+  <p>The track manager launched all the systems (not only those that applied for the complex track) using the complex track dataset. Three experts evaluated separately the results of AMLC, Logmap and LogmapLite systems. Among them, one expert evaluated the results of all systems. It was the first time that those experts evaluated complex alignments using EDOAL language. </p>
 
 
   <h2>Evaluation results</h2>
 
-  <p>One expert evaluated the results of all systems. Three experts evaluated separately the results of AMLC, Logmap and LogmapLite systems. It was the first time that those experts evaluated complex alignments using EDOAL language. Table below presents the synthesis of the evaluation produced by the 3 experts.</p>
+  <p>Table below presents the synthesis of the manual evaluation produced by the three experts. Each cell contains the number of alignments and among them the number of validated alignments.</p>
 
  
 <table border>
@@ -104,37 +104,39 @@
         <td>0</td>
         <td>0</td>
         <td>0</td>
-        <td>1|1vocab</td>
-        <td>5|5vocab</td>
+        <td>1|0 1 vocab</td>
+        <td>5|3 2 vocab trivial</td>
         <td>0</td>
         <td>0</td>
         <td>0</td>
      </tr>
      <tr>
          <td>AgronomicTaxon-DBpedia</td>
-         <td>18|178 vocab</td>
+         <td>18|17 8 vocab</td>
          <td>0</td>
          <td>0</td>
-         <td>13|101 vocab</td>
+         <td>13|10 1 vocab</td>
          <td>10|4</td>
          <td>0</td>
          <td>0</td>
          <td>0</td>
-         <td>1|1vocab</td>
+         <td>1|1 vocab</td>
          <td>0</td>
-         <td>18|178 vocab</td>
+         <td>18|17 8 vocab</td>
      </tr>
      <tr>
           <td>AgronomicTaxon-Taxref</td>
-          <td>3|2vocab</td>
+          <td>3|2 vocab</td>
           <td>0</td>
           <td>0</td>
-          <td>18|181 vocab</td>
-          <td>1|1vocab trivial</td>
-          <td>0</td><td>2|11 vocab</td>
-          <td>0</td><td>0</td>
-          <td>1|1trivial vocab</td>
-          <td>2|2vocab</td>
+          <td>18|18 1 vocab</td>
+          <td>1|1 vocab trivial</td>
+          <td>0</td>
+          <td>2|0</td>
+          <td>0</td>
+          <td>0</td>
+          <td>1|1 trivial vocab</td>
+          <td>2|2 vocab</td>
      </tr>
      <tr>
           <td>Agrovoc-agronomicTaxon</td>
@@ -144,7 +146,7 @@
           <td>0</td>
           <td>0</td>
           <td>0</td>
-          <td>1|1 vocab</td>
+          <td>1|0 1 vocab</td>
           <td>0</td>
           <td>0</td>
           <td>0</td>
@@ -158,7 +160,7 @@
           <td>0</td>
           <td>0</td>
           <td>0</td>
-          <td>5|4vocab</td>
+          <td>5|4</td>
           <td>0</td>
           <td>0</td>
           <td>0</td>
@@ -168,11 +170,11 @@
           <td>Agrovoc-Taxref</td>
           <td>0</td>
           <td>0</td>
-          <td>3|11 vocab trivial</td>
+          <td>3|1 1 vocab trivial</td>
           <td>0</td>
           <td>0</td>
           <td>0</td>
-          <td>2|1vocab</td>
+          <td>2|1 vocab</td>
           <td>0</td>
           <td>0</td>
           <td>0</td>
@@ -180,7 +182,7 @@
      </tr>
      <tr>
           <td>DBpedia-agronomicTaxon</td>
-          <td>18|179 on taxa, 8 on vocab</td>
+          <td>18|17 8 vocab</td>
           <td>0</td>
           <td>0</td>
           <td>13</td>
@@ -188,8 +190,8 @@
           <td>0</td>
           <td>0</td>
           <td>0</td>
-          <td>1|1vocab</td>
-          <td>0</td><td>18|178 vocab</td>
+          <td>1|1 vocab</td>
+          <td>0</td><td>18|17 8 vocab</td>
       </tr>
       <tr>
            <td>DBpedia-agrovoc</td>
@@ -199,7 +201,7 @@
            <td>0</td>
            <td>0</td>
            <td>0</td>
-           <td>5|4vocab</td>
+           <td>5|4</td>
            <td>0</td>
            <td>0</td>
            <td>0</td>
@@ -207,38 +209,41 @@
        </tr>
        <tr>
             <td>DBpedia-Taxref</td>
-            <td>831<br>manually validated: 365|33 vocab</td>
-            <td>0</td><td>5|1vocab</td>
-            <td>1033manually validated: 45|43</td>
-            <td>39|224 trivial vocab</td>
+            <td>831 manually validated: 365|3 3 vocab</td>
             <td>0</td>
-            <td>272</td>
+            <td>5|1 vocab</td>
+            <td>1033 manually validated: 45|43</td>
+            <td>39|22 4 trivial vocab</td>
+            <td>0</td>
+            <td>272 manually validated: 109|35 2 trivial vocab</td>
             <td>0</td>
             <td>1|1</td>
             <td>3|3 vocab</td>
-            <td>830validated manually: 205|22 vocab</td>
+            <td>830 validated manually: 205|2 2 vocab</td>
        </tr>
        <tr>
             <td>Taxref-agronomicTaxon</td>
-            <td>3|2vocab</td>
+            <td>3|2 vocab</td>
             <td>0</td>
             <td>0</td>
-            <td>18|181 vocab</td>
-            <td>6|51 trivial vocab</td>
-            <td>0</td><td>3|2vocab</td>
+            <td>18|18 1 vocab</td>
+            <td>6|5 1 trivial vocab</td>
+            <td>0</td>
+            <td>3|2</td>
             <td>0</td>
             <td>0</td>
-            <td>1|1trivial vocab</td><td>2|2vocab</td>
+            <td>1|1 trivial vocab</td>
+            <td>2|2 vocab</td>
         </tr>
         <tr>
             <td>Taxref-agrovoc</td>
             <td>0</td>
             <td>0</td>
-            <td>3|11 vocab trivial</td>
+            <td>3|1 1 trivial vocab</td>
             <td>0</td>
             <td>0</td>
             <td>0</td>
-            <td>2|1 vocab</td>
+            <td>2|1</td>
             <td>0</td>
             <td>0</td>
             <td>0</td>
@@ -249,14 +254,14 @@
             <td>831 manually validated: 95|0</td>
             <td>0</td>
             <td>4|0</td>
-            <td>1033 probably the same as inverse (?)</td>
+            <td>1033</td>
             <td>0</td>
             <td>0</td>
             <td>322 validated manually: 52|24 3 trivial vocab</td>
             <td>0</td>
             <td>1|1</td>
             <td>0</td>
-            <td>830 probably the same as inverse (?)</td>
+            <td>830</td>
          </tr>
         <tr>
             <td></td>
@@ -267,7 +272,7 @@
             <td>67</td> 
             <td>0</td>
             <td>615</td>
-            <td></td>
+            <td>5</td>
             <td>4</td>
             <td>5</td>
             <td>1700</td>
@@ -276,32 +281,33 @@
 </table>
 
   
-  <h2>Discussion</h2>
+<h2>Discussion</h2>
 
 
-  <p>Only the Logmap system seems capable of dealing with challenge C2, that is, align two taxa that have different reference names but where the reference name on one side is considered a synonym on the other side. </p>
 
-  <p>First remark, the experts expect to evaluate the links between taxonomic entities, i.e. taxa or scientific names, belonging to one of the proposed taxonomic registers (AgronomicTaxon, Agrovoc, DBpedia, Taxref). However, only few systems were able to find alignments between these entities. In many other cases, the aligned resources are terms from the vocabularies shared by several taxonomic registers  (e.g. properties from SKOS or Dublin Core Terms). For instance, Logmap states that TAXREF-LD property http://taxref.mnhn.fr/lod/property/hasSynonym is equivalent to Agrovoc property http://aims.fao.org/aos/agrontology#hasSynonym. Furthermore, some systems propose trivial alignments of vocabulary terms with themselves. For example, ALMC states that dcterm:created in Agrovoc is equivalent to dcterm:created in TAXREF-LD, which is true but useless. This type of trivial correspondences is named "vocab trivial" in the table below.</p> 
+<p>First remark, the experts expected to evaluate the links between taxonomic entities, i.e. taxa or scientific names, belonging to one of the proposed taxonomic registers (AgronomicTaxon, Agrovoc, DBpedia, TAXREF-LD). However, only little systems were able to find alignments between these entities. In many other cases, the aligned resources are terms from the vocabularies shared by several taxonomic registers  (e.g. properties from SKOS, Dublin Core Terms or DOLCE+DnS Ultralite). This type of match is named “vocab” in table X.  For instance, Logmap states that DOLCE+DnS Ultralite property hasPart (http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#hasPart)  is equivalent to Agrovoc property hasPart (http://aims.fao.org/aos/agrontology#hasPart) . Furthermore, some systems propose trivial alignments of vocabulary terms with themselves. For example, ALMC states that dcterm:created in Agrovoc is equivalent to dcterm:created in TAXREF-LD, which is true but useless. This type of trivial matches is named "vocab trivial" in table above. </p> 
 
- <p>Some complex alignments involve some SKOS properties related to creation or modification dates of a resource in the taxonomic register. This information is not relevant to identify entity alignments.
- </p>
+<p>Some complex alignments involve some SKOS properties related to creation or modification dates of a resource in the taxonomic register. This information is not relevant to identify entity alignments.</p>
 
- <p>Some result alignments involve entities belonging to external taxonomic registers (e.g. Geospecies or Umbold). The experts assume that some of these external entities come from some alignments that were declared in the taxonomic registers, e.g. TAXREF-LD comes with alignments with Geospecies. A discussion between the experts emerged about this type of alignment and several questions came up:
-</p> 
+<p>Some alignments involve entities belonging to external taxonomic registers (e.g. Geospecies or Umbold). The experts assume that some of these external entities come from some alignments that were declared in the taxonomic registers, e.g. TAXREF-LD comes with alignments with Geospecies.</p> 
+
+<p>A discussion between the experts emerged about this type of alignment and several questions came up:</p>
 
 <ul>
-   <li>Why are those external entities part of the results? Ideally, an alignment system should focus on the entities defined by the data source.  
- </li>
-   <li> Some of these external URIs were not dereferenceable (they cannot be resolved simply with a web browser). Finding information about them requires looking for downloadable ontologies which makes validation cumbersome.</li>
-   <li>Should the alignments that contain some of those external entities be evaluated by the experts and how? The first answer of the expert will be that those alignments should not be evaluated and removed from the results. The experts identify this problem by adding a quality  out of the scope” in their evaluation.
-</li>
+   <li>Why are those external entities part of the results? They may be true but mostly add noise to the results. Ideally, an alignment system should focus on the entities defined by the data source (typically within a configurable namespace). </li>
+
+   <li>Some of these external URIs are not dereferenceable (they cannot be resolved with a sheer web browser). Finding information about them requires looking for downloadable ontologies which makes validation cumbersome.</li>
+   <li>Should the alignments that contain some of those external entities be evaluated by the experts and how? The first answer of the expert will be that those alignements should not be evaluated and removed from the results. The experts identify this problem by adding a quality “out of the scope” in their evaluation.</li>
 </ul>
    
-<p>To conclude, the experts need a new interface to present the system results in order to  ease the evaluation procedure. The interface should help to filter out trivial matches, present the origin of the entity referenced in the alignment (external resource, shared vocabulary). Moreover, the experts have some difficulty understanding the EDOAL language. We expect that next year the evaluation procedure will integrate some tools related to EDOAL language simplification like the edoal2csv tool [1]. </p>
+<p>Only the logmap system seems capable of dealing with challenge C2, that is, align two taxa that have different reference names but where the reference name on one side is considered a synonym on the other side.</p>
+
+<p>To conclude, overall the experts were surprised that so little alignments were proposed. The taxonomic registers contain thousands to hundreds of thousands of taxa each, yet several tools were not able to propose more than a handful of alignments on vocabulary terms. No valid complex alignments were proposed between taxa. Only systems based on simple alignments were able to detect some of them.
+</p>
+
+<p>Furthermore, the experts feel like a new interface is needed to visualize the results and ease the evaluation process. This interface should help filter out trivial matches and mention the origin of the entity referenced in the alignment (external resource, shared vocabulary). Moreover, the experts had difficulties understanding the EDOAL language. We expect that next year the evaluation process will integrate some tools meant to simplify the exploitation of EDOAL files like the edoal2csv tool [1]. Regarding taxonomic registers, a new resource about taxonomy was identified by the experts: the NCBI taxonomy available on the Agroportal repository. The TAXREF-LD taxonomic register used in the complex track is an old version. A new version is available (version 13) on the web. Unfortunately this graph is huge and could not be parsed by some system. A solution is to select a subset of TAXREF-LD covering only plant taxonomy. This entails the question about whether the other large taxonomic registers (such as NCBI or DBpedia)  should also be limited to plant taxonomy. </p>
 
 
-<p>Regarding taxonomic registers, a new resource about taxonomy was identified by the experts: the NCBI taxonomy available on the Agroportal repository. The TAXREF-LD taxonomic register used in the complex track is an old version. A new version is available (version 13) on the web. Unfortunately this graph is huge and could not be parsed by some system. A solution is to select a subset of TAXREF-LD covering only plant taxonomy. This entails the question about whether the other large taxonomic registers (such as NCBI or DBpedia)  should also be limited to plant taxonomy.</p>
-  
 <h2>References</h2>
 
 [1] https://github.com/liseda-lab/EDOAL-2-CSV
