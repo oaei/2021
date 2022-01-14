@@ -1,26 +1,24 @@
-<html>
-<head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+
+<!-- saved from url=(0066)http://oaei.ontologymatching.org/2021/results/multifarm/index.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252">
 <title>Ontology Alignment Evaluation Initiative::MultiFarm</title>
-<link rel="stylesheet" type="text/css" href="style.css">
+<link rel="stylesheet" type="text/css" href="./Ontology Alignment Evaluation Initiative__MultiFarm_files/style.css">
 </head>
-<body>
+<body data-new-gr-c-s-check-loaded="14.1035.0" data-gr-ext-installed="">
 
 <div class="header">
-<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2018/">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2021/">
 Ontology Alignment Evaluation Initiative - OAEI 2021 Campaign</a>
 <a href="http://oaei.ontologymatching.org/">
-        <img width="120px" src="../../../oaeismall.jpg" 
-                           style="float:right; margin-left: 15pt; border-style:none;">
+        <img width="120px" src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/oaeismall.jpg" style="float:right; margin-left: 15pt; border-style:none;">
 </a>
 
 <a href="http://www.seals-project.eu/">
-        <img width="120px" src="../../../seals-logo.jpg" 
-             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+        <img width="120px" src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/seals-logo.jpg" style="clear:right;float:right; margin-left: 15pt; border-style:none;">
 </a>
 
 <a href="http://web.informatik.uni-mannheim.de/multifarm/">
-        <img width="120px" src="../../multifarm/images/mf-logo.jpg" 
-             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+        <img width="120px" src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/mf-logo.jpg" style="clear:right;float:right; margin-left: 15pt; border-style:none;">
 </a>
  
 </div>
@@ -30,9 +28,9 @@ Ontology Alignment Evaluation Initiative - OAEI 2021 Campaign</a>
 <p>
 <i>In this page, we report the results of the OAEI 2021 campaign for the MultiFarm track. 
 The details on this data set can be found at the <a href="http://web.informatik.uni-mannheim.de/multifarm/">MultiFarm web page</a>.
-<p>
+</i></p><p><i>
 
-<p>
+</i></p><p><i>
 <font color="red">If you notice any kind of error (wrong numbers, incorrect information on a matching system, etc.)
 do not hesitate to contact us (for the mail see below in the last paragraph on this page).</font> </i>
 </p>
@@ -49,35 +47,131 @@ We have conducted an evaluation based on the blind data set. This data set inclu
   <li> those tasks where the same ontology (edas-edas) has been translated into two different languages.</li>
 </ol>
 
-<p>As we could observe in previous evaluations, for the tasks of type (ii), good results are not directly related to the use of specific techniques for dealing with cross-lingual ontologies, but on the ability to exploit the fact that both ontologies have an identical structure. This year, we report the results on (i). 
+<p>As we could observe in previous evaluations, for the tasks of type (ii) which is similar ontologies, good results are not directly related to the use of specific techniques for dealing with cross-lingual ontologies, but on the ability to exploit the fact that both ontologies have an identical structure. This year, we report the results on different ontologies (i). 
 </p>
 
 <h2>Participants</h2>
 
-<p>This year, 6 systems have registered to participate in the MultiFarm track: Alo2vec, AML, ATMatcher, LogMap, LogMapLt and Wiktionary. This numbers remains stable with respect to the last campaing (6 in 2020, 5 in 2019, 6 in 2018, 8 in 2017, 7 in 2016, 5 in 2015, 3 in 2014, 7 in 2013, and 7 in 2012). This year, we lost the participation of Lily and VeeAlign, with participants Alo2vec and ATMatcher. The reader can refer to the OAEI papers for a detailed description of the strategies adopted by each system.</p>
+<p>This year, 6 systems have registered to participate in the MultiFarm track: ALOD2Vec, AML, ATMatcher, LogMap, LogMapLt and Wiktionary. This numbers remains stable with respect to the last campaing (6 in 2020, 5 in 2019, 6 in 2018, 8 in 2017, 7 in 2016, 5 in 2015, 3 in 2014, 7 in 2013, and 7 in 2012). This year, we lost the participation of Lily and VeeAlign, but we received new participation from ALOD2Vec and ATMatcher. The reader can refer to the OAEI papers for a detailed description of the strategies adopted by each system.</p>
 
 <h2>Evaluation results</h2>
 
 <h4>Execution setting and runtime</h4>
 
-<p>The systems have been executed on a Ubuntu Linux machine configured with 32GB of RAM running under a Intel Core CPU 2.00GHz x8 processors. All measurements are based on a single run. As for each campaign, we observed large differences in the time required for a system to complete the 55 x 24 matching tasks: AML (170 minutes), Lily (453 minutes), LogMap (43 minutes) and Wiktionary (1290 minutes). These number are not comparable to those from last year given the fact that the SEALS repositories have moved to another server (with a different configuration). Furthermore, the concurrent access to the SEALS repositories during the evaluation period may have an impact in the time required for completing the tasks. These measurements are only indicative of the time the systems require for finishing the task in a common environment.
-Note a well that VeeAlign run in a different environment so runtime is not reported. </p>
+<p>The systems have been executed on a Ubuntu Linux machine configured with 32GB of RAM running under a Intel Core CPU 2.00GHz x8 processors. All measurements are based on a single run. As for each campaign, we observed large differences in the time required for a system to complete the 55 x 24 matching tasks: ALOD2vec (10 minutes), AML (time not produced), ATMatcher (113), LogMap (9 minutes), LogMapLt (212 minutes) and Wiktionary (157 minutes). These number are not comparable to those from last year given the fact that this year MELT framework was used instead of SEALS framework. These measurements are only indicative of the time the systems require for finishing the task in a common environment.
+</p>
 
 <h3>Overall results</h3>
 
+<p> The table below presents the aggregated results for the matching tasks. MultiFarm aggregated results per matcher for different ontologies. Time is measured in minutes (for completing the 55x24 matching tasks), ** runtime is not reported. </p>
+
+<table border="2" frame="sides" rules="groups" align="center" "="">
+<colgroup align="center">
+</colgroup><colgroup align="center">
+</colgroup><colgroup align="center">
+	<colgroup align="center">
+</colgroup>
+</colgroup><thead valign="top">
+
+<tr>
+  <th></th> 
+  <th></th> 
+  <th colspan="4">Different ontologies (i)</th>
+</tr>
+</thead><tbody>
+<tr class="header"><th>System
+    </th><th>Time(Min)
+    </th><th>Prec.
+    </th><th>F-m.
+    </th><th>Rec.
+</th></tr>
+
+<!-- ****************************** -->
+<tr class="odd">
+<td>ALOD2Vec</td>
+<td  style="text-align:center" >10</td> <!--time-->
+
+<td  style="text-align:center" >.27 </td> <!--p-->
+<td  style="text-align:center" >.13 </td> <!--f-->
+<td  style="text-align:center" >.09 </td> <!--r-->
+
+</tr>
+
+<!-- ****************************** -->
+<tr class="even">
+<td>AML</td>
+<td  style="text-align:center" >**</td>   <!--time-->
+
+<td  style="text-align:center" >.72 </td> <!--p-->
+<td  style="text-align:center" >.47 </td> <!--f-->
+<td  style="text-align:center" >.35 </td> <!--r-->
+
+</tr>
+
+
+<!-- ****************************** -->
+<tr class="odd">
+<td>ATMatcher</td>
+<td  style="text-align:center" >113</td> <!--time-->
+
+<td  style="text-align:center" >.40 </td> <!--p-->
+<td  style="text-align:center" >.09 </td> <!--f-->
+<td  style="text-align:center" >.05 </td> <!--r-->
+
+</tr>
+
+<!-- ****************************** -->
+<tr class="even">
+<td>LogMap</td>
+<td  style="text-align:center" >9</td>   <!--time-->
+
+<td  style="text-align:center" >.73 </td> <!--p-->
+<td  style="text-align:center" >.44 </td> <!--f-->
+<td  style="text-align:center" >.32 </td> <!--r-->
+</tr>
+
+<!-- ****************************** -->
+<tr class="odd">
+<td>LogMapLt</td>
+<td  style="text-align:center" >212</td>   <!--time-->
+
+<td  style="text-align:center" >.24 </td> <!--p-->
+<td  style="text-align:center" >.04 </td> <!--f-->
+<td  style="text-align:center" >.02 </td> <!--r-->
+
+</tr>
+
+
+<!-- ****************************** -->
+<tr class="even">
+<td>Wiktionary</td>
+<td  style="text-align:center" >157</td> <!--time-->
+
+<td  style="text-align:center" >.71 </td> <!--p-->
+<td  style="text-align:center" >.35 </td> <!--f-->
+<td  style="text-align:center" >.23 </td> <!--r-->
+
+</tr>
+</tbody>
+<caption> </caption>
+</table>
+
+<p>AML, LogMap, LogMapLt and Wiktionary have participated last year. Unfortunately, we lost VeeAlign participation this year but we compensate it with two new tools (ALOD2Vec and ATMatcher). Comparing the results from last year, in terms F-measure (cases of type i), AML maintains its overall performance (.47 in 2020, .45 in 2019, .46 in 2018, .46 in 2017, .45 in 2016 and .47 in 2015). On the other hand, LogMap has slightly increased its F-measure (.37 in 2020, .37 in 2019, .37 in 2018, .36 in 2017, and .37 in 2016). The performance in terms of f-measure of Wiktionary slightly increases f-measure to 0.35 (.32 in 2020, .31 in 2019).</p><h4>Language specific results (type i) </h4><p>Table below presents the results per pair of language, involving matching different ontologies (test cases of type i).</p><table>
+
+
 <p>Figure below presents the aggregated results for the matching tasks. They have been computed using the MELT framework. We haven't applied any threshold on the results. They are measured in terms of macro precision and recall. We do not report the results of non-specific systems here, as we could observe in the last campaigns that they can have intermediate results in tests of type ii) and poor performance in tests i). </p>  
 
-<img src="results.png">
+<img src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/results.png">
 
 <p>AMLoutperforms all other systems in terms of F-measure (0.35), followed by LogMap (0.32). We have the same figure than last year. </p>
 
 <p>In terms of runtime, the results are not comparable to those from last year as the systems have been run in a different environment in terms of memory and number of processors.</p>
 
-<img src="time.png">
+<img src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/time.png">
 
 <p>Comparing the results from last year, in terms F-measure, AML maintains its overall performance (.47 in 2020, .45 in 2019, .46 in 2018, .46 in 2017, .45 in 2016 and .47 in 2015). LogMap slightly improves F-measure (.44 this year, 37 in 2020, .37 in 2019, .37 in 2018, .36 in 2017, and .37 in 2016). This is also the case of Wiktionary (besides the fact that is losses a little in precision). </p>
 
-<img src="evolution.png">
+<img src="./Ontology Alignment Evaluation Initiative__MultiFarm_files/evolution.png">
 
 <h2>Conclusions</h2>
 
@@ -89,10 +183,11 @@ Note a well that VeeAlign run in a different environment so runtime is not repor
 
 <p>An authors version of the paper can be found at the <a href="http://www.irit.fr/recherches/MELODI/multifarm/">MultiFarm homepage</a>, where the data set is described in details.</p>
 
-</p><h3>Contact</h3>
+<p></p><h3>Contact</h3>
 
 <p>This track is organized by Beyza Yaman and Cassia Trojahn dos Santos. If you have any problems working with the ontologies, any questions or suggestions,
-feel free to write an email to beyza [_] yaman [at] hotmail [.] com and cassia [.] trojahn [at] irit [.] fr.</p>
+feel free to write an email to beyza [.] yaman [at] adaptcentre [.] ie and cassia [.] trojahn [at] irit [.] fr.</p>
 
-</body></html>
 
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true"></grammarly-desktop-integration></html>

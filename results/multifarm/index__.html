@@ -1,0 +1,98 @@
+<html>
+<head><meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Ontology Alignment Evaluation Initiative::MultiFarm</title>
+<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+
+<div class="header">
+<a style="color: grey; line-height: 5mm;" href="http://oaei.ontologymatching.org/2018/">
+Ontology Alignment Evaluation Initiative - OAEI 2021 Campaign</a>
+<a href="http://oaei.ontologymatching.org/">
+        <img width="120px" src="../../../oaeismall.jpg" 
+                           style="float:right; margin-left: 15pt; border-style:none;">
+</a>
+
+<a href="http://www.seals-project.eu/">
+        <img width="120px" src="../../../seals-logo.jpg" 
+             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+</a>
+
+<a href="http://web.informatik.uni-mannheim.de/multifarm/">
+        <img width="120px" src="../../multifarm/images/mf-logo.jpg" 
+             style="clear:right;float:right; margin-left: 15pt; border-style:none;">
+</a>
+ 
+</div>
+
+<h1>MultiFarm Results for OAEI 2021</h1>
+
+<p>
+<i>In this page, we report the results of the OAEI 2021 campaign for the MultiFarm track. 
+The details on this data set can be found at the <a href="http://web.informatik.uni-mannheim.de/multifarm/">MultiFarm web page</a>.
+<p>
+
+<p>
+<font color="red">If you notice any kind of error (wrong numbers, incorrect information on a matching system, etc.)
+do not hesitate to contact us (for the mail see below in the last paragraph on this page).</font> </i>
+</p>
+
+<h2>Experimental setting</h2>
+
+<p>
+We have conducted an evaluation based on the blind data set. This data set includes the matching tasks involving the edas and ekaw ontologies (resulting in 55 x 24 tasks). Participants were able to test their systems on the open subset of tasks, available via the SEALS repository. The open subset counts on 45 x 25 tasks and it does not include Italian translations. 
+</p>
+
+<p>We distinguish two types of matching tasks : </p>
+<ol type="i">
+  <li> those tasks where two different ontologies (edas-ekaw, for instance) have been translated into two different languages;</li>
+  <li> those tasks where the same ontology (edas-edas) has been translated into two different languages.</li>
+</ol>
+
+<p>As we could observe in previous evaluations, for the tasks of type (ii), good results are not directly related to the use of specific techniques for dealing with cross-lingual ontologies, but on the ability to exploit the fact that both ontologies have an identical structure. This year, we report the results on (i). 
+</p>
+
+<h2>Participants</h2>
+
+<p>This year, 6 systems have registered to participate in the MultiFarm track: Alo2vec, AML, ATMatcher, LogMap, LogMapLt and Wiktionary. This numbers remains stable with respect to the last campaing (6 in 2020, 5 in 2019, 6 in 2018, 8 in 2017, 7 in 2016, 5 in 2015, 3 in 2014, 7 in 2013, and 7 in 2012). This year, we lost the participation of Lily and VeeAlign, with participants Alo2vec and ATMatcher. The reader can refer to the OAEI papers for a detailed description of the strategies adopted by each system.</p>
+
+<h2>Evaluation results</h2>
+
+<h4>Execution setting and runtime</h4>
+
+<p>The systems have been executed on a Ubuntu Linux machine configured with 32GB of RAM running under a Intel Core CPU 2.00GHz x8 processors. All measurements are based on a single run. As for each campaign, we observed large differences in the time required for a system to complete the 55 x 24 matching tasks: AML (170 minutes), Lily (453 minutes), LogMap (43 minutes) and Wiktionary (1290 minutes). These number are not comparable to those from last year given the fact that the SEALS repositories have moved to another server (with a different configuration). Furthermore, the concurrent access to the SEALS repositories during the evaluation period may have an impact in the time required for completing the tasks. These measurements are only indicative of the time the systems require for finishing the task in a common environment.
+Note a well that VeeAlign run in a different environment so runtime is not reported. </p>
+
+<h3>Overall results</h3>
+
+<p>Figure below presents the aggregated results for the matching tasks. They have been computed using the MELT framework. We haven't applied any threshold on the results. They are measured in terms of macro precision and recall. We do not report the results of non-specific systems here, as we could observe in the last campaigns that they can have intermediate results in tests of type ii) and poor performance in tests i). </p>  
+
+<img src="results.png">
+
+<p>AMLoutperforms all other systems in terms of F-measure (0.35), followed by LogMap (0.32). We have the same figure than last year. </p>
+
+<p>In terms of runtime, the results are not comparable to those from last year as the systems have been run in a different environment in terms of memory and number of processors.</p>
+
+<img src="time.png">
+
+<p>Comparing the results from last year, in terms F-measure, AML maintains its overall performance (.47 in 2020, .45 in 2019, .46 in 2018, .46 in 2017, .45 in 2016 and .47 in 2015). LogMap slightly improves F-measure (.44 this year, 37 in 2020, .37 in 2019, .37 in 2018, .36 in 2017, and .37 in 2016). This is also the case of Wiktionary (besides the fact that is losses a little in precision). </p>
+
+<img src="evolution.png">
+
+<h2>Conclusions</h2>
+
+<p>Unfortunately, this track does not attract to many participants. In terms of performance, the F-measure for blind tests remains relatively stable across campaigns. As observed in several campaigns, still, all systems privilege precision in detriment to recall (recall below 0.40) and the results are below the ones obtained for the Conference original dataset.</p>
+
+<h3>References</h3>
+
+<p>[1] Christian Meilicke, Raul Garcia-Castro, Fred Freitas, Willem Robert van Hage, Elena Montiel-Ponsoda, Ryan Ribeiro de Azevedo, Heiner Stuckenschmidt, Ondrej Svab-Zamazal, Vojtech Svatek, Andrei Tamilin, Cassia Trojahn, Shenghui Wang. MultiFarm: A Benchmark for Multilingual Ontology Matching. Accepted for publication at the Journal of Web Semantics. </p>
+
+<p>An authors version of the paper can be found at the <a href="http://www.irit.fr/recherches/MELODI/multifarm/">MultiFarm homepage</a>, where the data set is described in details.</p>
+
+</p><h3>Contact</h3>
+
+<p>This track is organized by Beyza Yaman and Cassia Trojahn dos Santos. If you have any problems working with the ontologies, any questions or suggestions,
+feel free to write an email to beyza [_] yaman [at] hotmail [.] com and cassia [.] trojahn [at] irit [.] fr.</p>
+
+</body></html>
+
